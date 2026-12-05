@@ -181,7 +181,7 @@ const recommendations: Record<string, string[]> = {
 
 type Props = {
   current: string;
-  productHref?: "/platform" | "/solutions" | "/ai-capabilities";
+  productHref?: "/platform" | "/solutions" | "/ai-capabilities" | "/solutions/tsa-management-exit";
   productLabel?: string;
 };
 
