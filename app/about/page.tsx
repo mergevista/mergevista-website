@@ -115,7 +115,7 @@ export default function Page() {
           </p>
         </Card>
       </section>
-      <section id="leadership" className="border-y border-zinc-200 bg-zinc-50">
+      <section id="leadership" className="scroll-mt-24 border-y border-zinc-200 bg-zinc-50">
         <div className="mx-auto max-w-[1560px] px-5 py-20 lg:px-8 lg:py-28">
           <div className="max-w-4xl">
             <Badge className="bg-white">LEADERSHIP</Badge>

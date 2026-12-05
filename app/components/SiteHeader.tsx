@@ -51,6 +51,11 @@ const primaryLinks: { label: string; href: string; items?: [string, string][] }[
   ] },
 ];
 
+const companyItems: [string, string][] = [
+  ["About", "/about"],
+  ["Leadership", "/about#leadership"],
+];
+
 function HeaderDropdown({ label, href, items, mobile, onNavigate }: {
   label: string;
   href: string;
@@ -102,7 +107,9 @@ export default function SiteHeader({ variant = "full" }: SiteHeaderProps) {
       {primaryLinks.map(({ label, href, items }) => items
         ? <HeaderDropdown key={href} label={label} href={href} items={items} />
         : <Link key={href} href={href}>{label}</Link>)}
-      <Link href="/pricing">Pricing</Link><Link href="/insights">Insights</Link><Link href="/about">About</Link><Link className={styles.guidedTrial} href="/guided-trial">Guided Trial</Link>
+      <Link href="/pricing">Pricing</Link><Link href="/insights">Insights</Link>
+      <HeaderDropdown label="Company" href="/about" items={companyItems} />
+      <Link className={styles.guidedTrial} href="/guided-trial">Guided Trial</Link>
     </nav>}
     <div className={styles.actions}>{focused && <Link className={styles.back} href="/">Back to homepage</Link>}<Link className={styles.contact} href="/contact">Contact</Link>{!focused && <Link className={styles.demo} href="/book-a-demo">Book a demo</Link>}</div>
     {!focused && <details ref={mobileNavigationRef} className={styles.mobileNavigation}>
@@ -117,7 +124,7 @@ export default function SiteHeader({ variant = "full" }: SiteHeaderProps) {
         : <Link key={href} href={href} onClick={closeMenu}>{label}</Link>)}
       <Link href="/pricing" onClick={closeMenu}>Pricing</Link>
       <Link href="/insights" onClick={closeMenu}>Insights</Link>
-      <Link href="/about" onClick={closeMenu}>About</Link>
+      <HeaderDropdown label="Company" href="/about" items={companyItems} mobile onNavigate={closeMenu} />
       <Link href="/guided-trial" onClick={closeMenu}>Guided Trial</Link>
       <Link href="/contact" onClick={closeMenu}>Contact</Link>
       <Link className={styles.mobileDemo} href="/book-a-demo" onClick={closeMenu}>Book a demo <span>→</span></Link>
