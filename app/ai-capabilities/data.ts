@@ -19,6 +19,34 @@ export type AiCapability = {
 
 export const aiCapabilities: AiCapability[] = [
   {
+    slug: "tsa-extraction-service-mapping",
+    name: "TSA Extraction & Service Mapping",
+    seoTitle: "AI TSA Extraction & Service Mapping | MergeVista",
+    eyebrow: "Transition services agreements",
+    headline: "Turn agreement schedules into services your teams can manage.",
+    introduction: "Use AI to extract service details from transition services agreements (TSAs) and map them to the workstreams responsible for delivery and exit. Review the proposed details against the agreement before adding them to the transaction record.",
+    seoDescription: "Extract TSA service details from agreements and schedules, map services to workstreams, and review source evidence in MergeVista.",
+    challengeTitle: "A signed TSA tells you what was agreed. Teams still need to know who will own each service.",
+    challenge: "Service scope, dates and obligations can be scattered across agreement schedules. Bringing those details into a service register gives teams a starting point for assigning ownership, tracking dependencies and planning exit.",
+    principles: [
+      "Service details grounded in agreement language",
+      "Proposed mapping to transaction workstreams",
+      "Visible gaps where terms or ownership need clarification",
+      "Human review before proposals become part of the service record",
+    ],
+    steps: [
+      { title: "Read the agreement", text: "Start with the TSA and its supporting service schedules." },
+      { title: "Extract service details", text: "Identify service scope, providers, recipients, dates and obligations where documented." },
+      { title: "Map services to workstreams", text: "Propose where each service belongs so teams can confirm ownership and dependencies." },
+      { title: "Review and confirm", text: "Check the proposed service record against the source agreement and resolve gaps before using it for delivery and exit planning." },
+    ],
+    outcomes: ["A structured service register", "Clearer workstream ownership", "Source evidence available for review", "A baseline for TSA delivery and exit planning"],
+    connectsTo: [{ name: "Transaction Control", slug: "transaction-control" }, { name: "Migration & TSA Exit", slug: "migration-tsa-exit" }],
+    image: "/product/redesign-tsa-management-service-readiness.png",
+    imageAlt: "MergeVista TSA management workspace showing service readiness",
+    imageLabel: "TSA SERVICE READINESS",
+  },
+  {
     slug: "contract-commercial-intelligence",
     name: "Contract & Commercial Intelligence",
     seoTitle: "Contract Intelligence for IT M&A | MergeVista",

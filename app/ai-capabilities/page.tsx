@@ -5,7 +5,7 @@ import { pageMetadata } from "../lib/seo";
 
 export const metadata = pageMetadata(
   "AI for M&A Transition Execution | MergeVista",
-  "Explore source-grounded AI for contract extraction, inventory reconciliation, exception detection and human-governed M&A transition decisions.",
+  "Explore source-grounded AI for contract extraction, TSA service mapping, inventory reconciliation and human-governed M&A transition decisions.",
   "/ai-capabilities",
 );
 
@@ -43,6 +43,18 @@ const workflow = [
 ];
 
 const cards = [
+  {
+    eyebrow: "TSA intelligence",
+    title: "TSA Extraction & Service Mapping",
+    text: "Turn transition services agreements and schedules into reviewable service records mapped to the teams responsible for delivery and exit.",
+    href: "/ai-capabilities/tsa-extraction-service-mapping",
+    points: [
+      "Extract service scope, dates and obligations from agreement schedules",
+      "Map proposed services to the relevant workstreams",
+      "Review source evidence before confirming service records",
+    ],
+    linkLabel: "Explore TSA extraction and mapping",
+  },
   {
     eyebrow: "01 · Contract intelligence",
     title: "Extract fields that remain connected to their source",

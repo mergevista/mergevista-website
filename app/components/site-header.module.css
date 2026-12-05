@@ -60,6 +60,36 @@
 @media(max-width:1120px){.servicesMenu{display:none}}
 
 /* Native mobile disclosure: remains functional before or without client hydration. */
+.dropdownGroup { position: relative; display: flex; align-items: center; }
+.dropdown > summary { display: grid; place-items: center; width: 20px; min-height: 32px; border-radius: 6px; list-style: none; cursor: pointer; color: #64748b; }
+.dropdown > summary::-webkit-details-marker { display: none; }
+.dropdown > summary:hover, .dropdown > summary:focus-visible, .dropdown[open] > summary { background: #eff6ff; color: #1559a6; }
+.dropdown > summary:focus-visible { outline: 2px solid #1559a6; outline-offset: 2px; }
+.dropdown[open] > summary svg { transform: rotate(180deg); }
+.dropdownList, .mobileDropdownList { list-style: none; margin: 0; padding: 6px; }
+.dropdownList {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: max-content;
+  max-width: 280px;
+  max-height: calc(100dvh - 74px);
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(24, 24, 27, .12);
+}
+.links .dropdownList a, .mobileDropdownList a { display: block; padding: 9px 10px; border-radius: 5px; white-space: normal; }
+.dropdownList a:hover, .dropdownList a:focus-visible, .mobileDropdownList a:hover { background: #f4f4f5; }
+@media(max-width:1380px) and (min-width:1121px) { .links { gap: 12px; } }
+@media(max-width:1120px) {
+  .mobileMenu .dropdownGroup { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid #edf2f7; }
+  .mobileMenu .dropdownGroup > a { grid-area: 1 / 1; align-self: start; padding: 14px 2px; color: #263a53; font-size: 14px; font-weight: 700; }
+  .mobileMenu .dropdown { grid-area: 1 / 1 / 2 / 3; pointer-events: none; }
+  .mobileMenu .dropdown > summary { margin-left: auto; width: 44px; min-height: 46px; pointer-events: auto; }
+  .mobileDropdownList { padding-left: 14px; color: #52525b; font-size: 13px; pointer-events: auto; }
+}
 .mobileNavigation{display:none}
 @media(max-width:1120px){
   .mobileNavigation{grid-column:2;display:block}
