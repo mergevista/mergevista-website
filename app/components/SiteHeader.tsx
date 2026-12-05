@@ -65,9 +65,14 @@ function HeaderDropdown({ label, href, items, mobile, onNavigate }: {
 }) {
   const disclosure = useRef<HTMLDetailsElement>(null);
   const close = () => disclosure.current?.removeAttribute("open");
+  const afterNavigation = () => {
+    close();
+    onNavigate?.();
+  };
   return (
     <div className={styles.dropdownGroup} onBlur={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget)) close();
+      // Touch browsers can blur the toggle before dispatching a link tap.
+      if (!mobile && !event.currentTarget.contains(event.relatedTarget)) close();
     }} onKeyDown={(event) => {
       if (event.key === "Escape" && disclosure.current?.open) {
         event.preventDefault();
@@ -76,7 +81,7 @@ function HeaderDropdown({ label, href, items, mobile, onNavigate }: {
         disclosure.current.querySelector("summary")?.focus();
       }
     }}>
-      <Link href={href} onClick={() => { close(); onNavigate?.(); }}>{label}</Link>
+      <Link href={href} onNavigate={afterNavigation}>{label}</Link>
       <details ref={disclosure} className={styles.dropdown}>
         <summary aria-label={`${label} links`}>
           <ChevronDown aria-hidden="true" size={14} strokeWidth={2} />
@@ -84,7 +89,7 @@ function HeaderDropdown({ label, href, items, mobile, onNavigate }: {
         <ul className={mobile ? styles.mobileDropdownList : styles.dropdownList}>
           {items.map(([name, destination]) => (
             <li key={destination}>
-              <Link href={destination} onClick={() => { close(); onNavigate?.(); }}>{name}</Link>
+              <Link href={destination} onNavigate={afterNavigation}>{name}</Link>
             </li>
           ))}
         </ul>
