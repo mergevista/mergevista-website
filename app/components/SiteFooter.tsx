@@ -79,7 +79,7 @@ export default function SiteFooter({ theme = "light", bordered = true }: SiteFoo
             <h2>Explore</h2>
             <Link href="/use-cases">Use Cases</Link>
             <Link href="/insights">Insights</Link>
-            <Link href="/about">About</Link>
+            <Link href="/about">Company</Link>
             <Link href="/guided-trial">Guided Trial</Link>
             <Link href="/contact">Contact</Link>
           </div>
