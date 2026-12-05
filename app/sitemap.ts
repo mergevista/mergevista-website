@@ -130,6 +130,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: canonicalUrl("/insights/who-fixes-the-laptop-after-tsa-exit"),
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: canonicalUrl("/insights/business-does-not-pause-for-cutover"),
       lastModified: new Date("2026-11-21"),
       changeFrequency: "monthly",

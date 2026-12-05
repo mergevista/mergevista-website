@@ -3,6 +3,11 @@ import styles from "./related-insights.module.css";
 
 const articles = [
   {
+    slug: "who-fixes-the-laptop-after-tsa-exit",
+    category: "TSA exit readiness",
+    title: "Who Fixes the Laptop After TSA Exit?",
+  },
+  {
     slug: "business-does-not-pause-for-cutover",
     category: "Cutover readiness",
     title: "The Business Does Not Pause for Cutover",
@@ -87,6 +92,11 @@ const articles = [
 ];
 
 const recommendations: Record<string, string[]> = {
+  "who-fixes-the-laptop-after-tsa-exit": [
+    "evidence-based-tsa-exit",
+    "exception-list-real-separation-plan",
+    "business-does-not-pause-for-cutover",
+  ],
   "business-does-not-pause-for-cutover": [
     "migration-wave-readiness",
     "why-day-1-readiness-fails",

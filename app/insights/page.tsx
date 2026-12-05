@@ -47,6 +47,17 @@ const topics = [
 ];
 const articles = [
   [
+    "CUTOVER READINESS",
+    "The Business Does Not Pause for Cutover: Managing Transactions in Flight",
+    "How to manage orders, shipments, invoices, payments and other business transactions already in motion when the environment changes.",
+    "15 min read",
+    "blue",
+    "/insights/business-does-not-pause-for-cutover",
+    "Nov 21, 2026",
+    "/insights/editorial-in-flight-transactions.svg",
+    "A shipment beginning before cutover and completing in the new environment afterward",
+  ],
+  [
     "PROGRAM CAPACITY",
     "The separation plan assumes SME capacity that does not exist",
     "Why separation plans fail when expert capacity is assumed rather than planned—and how teams can protect the people and knowledge on the critical path.",
@@ -276,8 +287,8 @@ export default function InsightsPage() {
       <section className="mx-auto max-w-[1560px] px-5 py-12 lg:px-8 lg:py-16">
         <article className="grid gap-8 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
           <Image
-            src="/insights/editorial-in-flight-transactions.svg"
-            alt="A shipment beginning before cutover and completing in the new environment afterward"
+            src="/insights/editorial-line-tsa-evidence-transparent.png"
+            alt="Illustration of evidence-based TSA exit readiness"
             width={1600}
             height={900}
             priority
@@ -285,19 +296,19 @@ export default function InsightsPage() {
           />
           <div className="flex flex-col p-7 sm:p-10 lg:p-14">
             <Badge className="w-fit">
-              FEATURED INSIGHT · CUTOVER READINESS
+              FEATURED INSIGHT · TSA EXIT READINESS
             </Badge>
             <h2 className="mt-7 max-w-xl text-4xl font-medium leading-[1.05] tracking-[-.045em] sm:text-5xl">
-              The business does not pause for cutover.
+              Who Fixes the Laptop After TSA Exit?
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-8 text-zinc-600">
-              How to manage orders, shipments, invoices, payments and other business transactions already in motion when the environment changes.
+              How carve-out teams can confirm and test country-level laptop support before TSA exit.
             </p>
             <div className="mt-6 text-xs text-zinc-500">
-              Nov 21, 2026 · 15 min read
+              Dec 5, 2026 · 4 min read
             </div>
             <Button asChild className="mt-auto self-start pt-9" variant="ghost">
-              <Link href="/insights/business-does-not-pause-for-cutover">
+              <Link href="/insights/who-fixes-the-laptop-after-tsa-exit">
                 Read the insight
                 <ArrowRight />
               </Link>
