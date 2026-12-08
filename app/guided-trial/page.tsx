@@ -34,6 +34,12 @@ export default function Page() {
   return (
     <main className="min-h-screen bg-white text-zinc-950">
       <SiteHeader />
+      <aside aria-label="Early customer pilot" className="border-b border-blue-100 bg-blue-50 px-5 py-3 text-center text-sm text-zinc-800">
+        Have an active or upcoming transaction?{" "}
+        <Link href="/news/early-customer-pilot-program" className="inline-block font-semibold text-[#1559a6] underline underline-offset-4">
+          Explore the early customer pilot →
+        </Link>
+      </aside>
       <section className="relative border-b border-zinc-200 bg-[#fcfcfc]">
         <div className="mx-auto grid max-w-[1560px] gap-14 px-5 py-20 lg:grid-cols-[.85fr_1.15fr] lg:items-start lg:px-8 lg:py-28">
           <div>

@@ -4,11 +4,14 @@ import { useCases } from "./use-cases/data";
 import { capabilityAreas } from "./capabilities/data";
 import { solutions } from "./solutions/data";
 import { aiCapabilities } from "./ai-capabilities/data";
+import { pilotAnnouncement } from "./news/pilot-announcement";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    { url: canonicalUrl("/news"), lastModified: new Date(pilotAnnouncement.date), changeFrequency: "monthly", priority: 0.7 },
+    { url: canonicalUrl(pilotAnnouncement.path), lastModified: new Date(pilotAnnouncement.date), changeFrequency: "yearly", priority: 0.7 },
     {
       url: brand.websiteUrl,
       lastModified: new Date("2026-11-16"),

@@ -54,6 +54,7 @@ const primaryLinks: { label: string; href: string; items?: [string, string][] }[
 const companyItems: [string, string][] = [
   ["About", "/about"],
   ["Leadership", "/about#leadership"],
+  ["News", "/news"],
 ];
 
 function HeaderDropdown({ label, href, items, mobile, onNavigate }: {

@@ -4,6 +4,8 @@ type ArticleStructuredDataProps = {
   path: string;
   published: string;
   image?: string;
+  authorName?: string;
+  authorPath?: string;
 };
 
 export default function ArticleStructuredData({
@@ -12,6 +14,8 @@ export default function ArticleStructuredData({
   path,
   published,
   image = "/og.png",
+  authorName = "MergeVista Insights",
+  authorPath = "/insights",
 }: ArticleStructuredDataProps) {
   const url = `https://www.mergevista.com${path}`;
   const data = {
@@ -25,8 +29,8 @@ export default function ArticleStructuredData({
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     author: {
       "@type": "Organization",
-      name: "MergeVista Insights",
-      url: "https://www.mergevista.com/insights",
+      name: authorName,
+      url: `https://www.mergevista.com${authorPath}`,
     },
     publisher: {
       "@type": "Organization",

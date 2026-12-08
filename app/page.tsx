@@ -152,6 +152,12 @@ export default function MarketingHome() {
   return (
     <main className="min-h-screen bg-white text-zinc-950">
       <SiteHeader />
+      <aside aria-label="Company announcement" className="border-b border-blue-100 bg-blue-50 px-5 py-3 text-center text-sm text-zinc-800">
+        Early customer pilots are open ahead of our January 2027 launch.{" "}
+        <Link href="/news/early-customer-pilot-program" className="inline-block font-semibold text-[#1559a6] underline underline-offset-4">
+          Learn about the pilot →
+        </Link>
+      </aside>
       <section className="relative overflow-hidden border-b border-zinc-200 bg-[#fcfcfc]">
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)] bg-[size:72px_72px] opacity-[0.28] [mask-image:linear-gradient(to_bottom,black,transparent_78%)]" />
         <div className="relative mx-auto grid max-w-[1560px] gap-14 px-5 py-20 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:px-8 lg:py-28">
