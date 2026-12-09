@@ -13,7 +13,7 @@ export default function ArticleStructuredData({
   description,
   path,
   published,
-  image = "/og.png",
+  image = "/og-mergevista.png",
   authorName = "MergeVista Insights",
   authorPath = "/insights",
 }: ArticleStructuredDataProps) {

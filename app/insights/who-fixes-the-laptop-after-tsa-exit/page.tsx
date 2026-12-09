@@ -12,7 +12,7 @@ const slug = "who-fixes-the-laptop-after-tsa-exit";
 const path = `/insights/${slug}`;
 const url = `https://www.mergevista.com${path}`;
 const published = "2026-12-05";
-const socialImage = "/og.png";
+const socialImage = "/og-mergevista.png";
 
 export const metadata: Metadata = {
   title: "Laptop Support After TSA Exit | MergeVista",

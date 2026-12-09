@@ -8,10 +8,17 @@ import { pilotAnnouncement } from "../pilot-announcement";
 
 const { date, dateLabel, path, summary, title } = pilotAnnouncement;
 const baseMetadata = pageMetadata(title, summary, path);
+const socialImage = "/og-early-customer-pilot.png";
 
 export const metadata = {
   ...baseMetadata,
-  openGraph: { ...baseMetadata.openGraph, type: "article" as const, publishedTime: date },
+  openGraph: {
+    ...baseMetadata.openGraph,
+    type: "article" as const,
+    publishedTime: date,
+    images: [{ url: socialImage, width: 1200, height: 630, alt: "MergeVista Early Customer Pilot Program ahead of the January 2027 launch" }],
+  },
+  twitter: { ...baseMetadata.twitter, images: [socialImage] },
 };
 
 export default function PilotAnnouncementPage() {
@@ -19,7 +26,7 @@ export default function PilotAnnouncementPage() {
     <>
       <SiteHeader />
       <main className="mx-auto max-w-4xl px-5 py-16 sm:px-8 lg:py-24">
-        <ArticleStructuredData title={title} description={summary} path={path} published={date} authorName="MergeVista" authorPath="/about" />
+        <ArticleStructuredData title={title} description={summary} path={path} published={date} image={socialImage} authorName="MergeVista" authorPath="/about" />
         <Link href="/news" className="text-sm font-medium text-[#1559a6]">← Back to Company News</Link>
         <article className="mt-8">
           <time dateTime={date} className="text-sm text-zinc-600">{dateLabel}</time>
