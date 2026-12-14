@@ -86,7 +86,7 @@ type CompanyPerson = {
   framing: string;
   profile: string;
   summary: string;
-  bio: string | readonly string[];
+  bio?: string | readonly string[];
 };
 
 const michelle: CompanyPerson = {
@@ -104,8 +104,30 @@ const michelle: CompanyPerson = {
   ],
 };
 
+const michael: CompanyPerson = {
+  id: "michael-spires",
+  name: "Michael Spires",
+  role: "Technology Strategy Advisor",
+  photo: "/team/michael-spires.jpg",
+  framing: "object-top",
+  profile: "https://www.linkedin.com/in/michaelspires/",
+  summary: "Former CIO, Americold Logistics",
+};
+
 function CompanyPersonCard({ person }: { person: CompanyPerson }) {
-  const paragraphs = typeof person.bio === "string" ? [person.bio] : person.bio;
+  const paragraphs = typeof person.bio === "string" ? [person.bio] : person.bio ?? [];
+  const hasBio = paragraphs.length > 0;
+  const profileLink = (
+    <a
+      href={person.profile}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${person.name} on LinkedIn (opens in a new tab)`}
+      className={`${hasBio ? "mt-3 " : ""}inline-flex min-h-8 items-center gap-1.5 text-[#1559a6] underline-offset-4 hover:underline ${typeScale.link}`}
+    >
+      LinkedIn profile <ArrowUpRight aria-hidden="true" className="size-4" />
+    </a>
+  );
 
   return (
     <article aria-labelledby={person.id} className="min-w-0 overflow-hidden rounded-xl border border-zinc-200 bg-white">
@@ -125,26 +147,25 @@ function CompanyPersonCard({ person }: { person: CompanyPerson }) {
           <p className={`mt-3 text-zinc-600 ${typeScale.detail}`}>{person.summary}</p>
         </div>
       </div>
-      <details className="group border-t border-zinc-200">
-        <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 text-[#1559a6] hover:bg-[#f5f8fc] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#1559a6] [&::-webkit-details-marker]:hidden sm:px-5 ${typeScale.link}`}>
-          Read full bio <span className="sr-only">for {person.name}</span>
-          <ChevronDown aria-hidden="true" className="size-4 shrink-0 motion-safe:transition-transform group-open:rotate-180" />
-        </summary>
-        <div className="px-4 pt-1 pb-5 sm:px-5">
-          <div className={`space-y-3 text-zinc-600 ${typeScale.body}`}>
-            {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      {hasBio ? (
+        <details className="group border-t border-zinc-200">
+          <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 text-[#1559a6] hover:bg-[#f5f8fc] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#1559a6] [&::-webkit-details-marker]:hidden sm:px-5 ${typeScale.link}`}>
+            Read full bio <span className="sr-only">for {person.name}</span>
+            <ChevronDown aria-hidden="true" className="size-4 shrink-0 motion-safe:transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="px-4 pt-1 pb-5 sm:px-5">
+            <div className={`space-y-3 text-zinc-600 ${typeScale.body}`}>
+              {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+            {profileLink}
           </div>
-          <a
-            href={person.profile}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`${person.name} on LinkedIn (opens in a new tab)`}
-            className={`mt-3 inline-flex min-h-8 items-center gap-1.5 text-[#1559a6] underline-offset-4 hover:underline ${typeScale.link}`}
-          >
-            LinkedIn profile <ArrowUpRight aria-hidden="true" className="size-4" />
-          </a>
+        </details>
+      ) : (
+        <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 border-t border-zinc-200 px-4 sm:px-5">
+          <p className={`text-zinc-600 ${typeScale.detail}`}>Bio coming soon.</p>
+          {profileLink}
         </div>
-      </details>
+      )}
     </article>
   );
 }
@@ -188,8 +209,9 @@ export default function Page() {
       <section id="advisors" aria-labelledby="advisors-heading" className="scroll-mt-24">
         <div className="mx-auto max-w-[1232px] px-5 pb-11 lg:px-8 lg:pb-16">
           <h2 id="advisors-heading" className={`leading-tight ${typeScale.sectionTitle}`}>Advisors</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:gap-6">
+          <div className="mt-6 grid items-start gap-4 md:grid-cols-2 lg:gap-6">
             <CompanyPersonCard person={michelle} />
+            <CompanyPersonCard person={michael} />
           </div>
         </div>
       </section>
