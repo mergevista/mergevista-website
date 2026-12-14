@@ -9,6 +9,7 @@ export const brand = {
     youtube: "https://www.youtube.com/@MergeVista",
     facebook: "https://www.facebook.com/MergeVista/",
   },
+  contactEmail: "hello@mergevista.com",
   supportEmail: "support@mergevista.com",
   copyrightYear: 2026,
   governingLaw: "Texas",
@@ -23,6 +24,8 @@ export const brand = {
     support: "/support",
   },
 } as const;
+
+export const talkToTeamHref = "/contact#talk-to-us";
 
 export function canonicalUrl(path: string) {
   return new URL(path, brand.websiteUrl).toString();

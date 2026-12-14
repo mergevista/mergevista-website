@@ -185,6 +185,26 @@ test("the sign-in page stays out of search, including for Googlebot", async () =
   assert.deepEqual(metaValues(metadata, "googlebot"), ["noindex, nofollow"]);
 });
 
+test("buyers can contact the team without requesting a demo", async () => {
+  const [home, services, contact] = await Promise.all(
+    ["index.html", "services.html", "contact.html"].map((file) => readFile(new URL(file, outputRoot), "utf8")),
+  );
+  assert.match(home, /href="\/book-a-demo"[^>]*>Book a demo/);
+  assert.match(home, /href="\/contact#talk-to-us"[^>]*>Talk to our team/);
+  assert.match(home, /href="#product-demo"[^>]*>[\s\S]*?Watch the 2-minute demo/);
+  assert.match(services, /href="\/contact#talk-to-us"[^>]*>Discuss your transaction/);
+  assert.doesNotMatch(services, /href="\/book-a-demo"[^>]*>Discuss your transaction/);
+  assert.match(contact, /id="talk-to-us"/);
+  assert.match(contact, /href="mailto:hello@mergevista\.com"/);
+  assert.match(contact, /No demo required\./);
+  const form = contact.match(/<form[^>]*aria-labelledby="contact-message-heading"[^>]*>[\s\S]*?<\/form>/)?.[0];
+  assert.ok(form);
+  const required = [...extractTags(form, "input"), ...extractTags(form, "textarea")]
+    .filter((field) => Object.hasOwn(field, "required"))
+    .map((field) => field.name);
+  assert.deepEqual(required, ["name", "email", "message"]);
+});
+
 test("the demo identifies the actual player and uses a local poster", async () => {
   const html = await readFile(new URL("product-demo.html", outputRoot), "utf8");
   const video = linkedData(html).find((node) => node["@type"] === "VideoObject");

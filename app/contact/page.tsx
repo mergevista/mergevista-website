@@ -1,18 +1,20 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import { brand, supportMailto } from "../lib/brand";
 import { marketingType as typeScale } from "../lib/marketingTypography";
 import { pageMetadata } from "../lib/seo";
+import ContactForm from "./ContactForm";
+
 export const metadata = pageMetadata(
   "Contact MergeVista | Sales, Support & Partnerships",
-  "Find the right MergeVista contact for a product demo, guided trial, customer support, or partnership inquiry.",
+  "Talk to MergeVista about fit, pricing, or an upcoming transaction. Send a message without booking a demo, or find the right contact for support or partnerships.",
   "/contact",
 );
 const routes = [
   {
-    title: "Sales and demos",
+    title: "Product demos",
     text: "See how MergeVista could support your acquisition, separation, or TSA exit.",
     action: "Book a demo",
     href: "/book-a-demo",
@@ -32,8 +34,8 @@ const routes = [
   {
     title: "General inquiries",
     text: "For partnerships, media, and other company inquiries.",
-    action: "hello@mergevista.com",
-    href: "mailto:hello@mergevista.com",
+    action: brand.contactEmail,
+    href: `mailto:${brand.contactEmail}`,
   },
 ];
 export default function Page() {
@@ -45,6 +47,21 @@ export default function Page() {
           <h1 className={typeScale.heroTitle}>Contact MergeVista</h1>
           <p className={`mt-3 text-zinc-600 ${typeScale.lead}`}>We typically respond within one business day.</p>
         </header>
+
+        <section id="talk-to-us" aria-labelledby="talk-to-us-heading" className="mb-8 grid scroll-mt-24 items-start gap-6 lg:mb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-10">
+          <div>
+            <h2 id="talk-to-us-heading" className={`leading-tight ${typeScale.sectionTitle}`}>Talk to our team</h2>
+            <p className={`mt-3 max-w-md text-zinc-600 ${typeScale.body}`}>
+              Have a question about fit, pricing, or an upcoming transaction? Send us a note. We can reply by email or set up a short call. No demo required.
+            </p>
+            <a href={`mailto:${brand.contactEmail}`} className={`mt-3 inline-flex min-h-11 max-w-full items-center gap-2 text-[#1559a6] underline underline-offset-4 ${typeScale.link}`}>
+              <Mail aria-hidden="true" className="size-4 shrink-0" /> <span className="break-all">Email {brand.contactEmail}</span>
+            </a>
+          </div>
+          <div className="min-w-0 rounded-xl border border-zinc-200 bg-[#f5f8fc] p-4 sm:p-6">
+            <ContactForm />
+          </div>
+        </section>
 
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-10">
           <section aria-labelledby="contact-options">

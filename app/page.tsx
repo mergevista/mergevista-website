@@ -9,6 +9,7 @@ import DemoVideoCard from "./components/DemoVideoCard";
 import { Badge } from "./components/poc/badge";
 import { Button } from "./components/poc/button";
 import { Card } from "./components/poc/card";
+import { talkToTeamHref } from "./lib/brand";
 
 const valueOpportunities = [
   { metric: "30–50%", label: "less coordination effort", detail: "Give teams a shared view of status, dependencies, and owners." },
@@ -105,7 +106,7 @@ export default function MarketingHome() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="px-4 lg:px-3 2xl:px-5">
-                <Link href="/platform">Explore the platform</Link>
+                <Link href={talkToTeamHref}>Talk to our team</Link>
               </Button>
               <Button asChild size="lg" variant="ghost" className="px-2">
                 <Link href="#product-demo">

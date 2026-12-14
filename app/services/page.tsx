@@ -4,7 +4,7 @@ import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import { Button } from "../components/poc/button";
-import { brand, canonicalUrl } from "../lib/brand";
+import { brand, canonicalUrl, talkToTeamHref } from "../lib/brand";
 import { pageMetadata } from "../lib/seo";
 
 export const metadata = pageMetadata(
@@ -158,7 +158,7 @@ export default function ServicesPage() {
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button asChild size="lg" variant="inverse">
-              <Link href="/book-a-demo">Discuss your transaction <ArrowRight aria-hidden="true" /></Link>
+              <Link href={talkToTeamHref}>Discuss your transaction <ArrowRight aria-hidden="true" /></Link>
             </Button>
             <Link href="#service-options" className={`inline-flex min-h-11 items-center gap-2 text-blue-100 underline decoration-blue-300 underline-offset-4 hover:text-white ${typeScale.link}`}>
               Compare support options <ArrowDown aria-hidden="true" className="size-4" />
@@ -276,7 +276,7 @@ export default function ServicesPage() {
             <p className={`mt-2 max-w-xl text-zinc-600 ${typeScale.body}`}>Tell us about your transition, your internal team, and the milestone you’re working toward.</p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-3">
-            <Button asChild size="lg"><Link href="/book-a-demo">Discuss your transaction <ArrowRight aria-hidden="true" /></Link></Button>
+            <Button asChild size="lg"><Link href={talkToTeamHref}>Discuss your transaction <ArrowRight aria-hidden="true" /></Link></Button>
             <Button asChild size="lg" variant="outline"><Link href="/platform">Explore the platform</Link></Button>
           </div>
         </div>
