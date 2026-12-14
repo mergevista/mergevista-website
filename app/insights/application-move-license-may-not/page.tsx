@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import { articleMetadata } from "../../lib/seo";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ArticleStructuredData from "../ArticleStructuredData";
-import ArticleHero from "../ArticleHero";
-import { ArticleBody, ArticleCta, ArticleTakeaway } from "../ArticleLayout";
+import EditorialArticle, { EditorialArticleCta } from "../EditorialArticle";
 import RelatedInsights from "../RelatedInsights";
 import localStyles from "../why-day-1-readiness-fails/day-one.module.css";
 
@@ -12,17 +11,18 @@ const seoTitle = "Software Licensing in IT Separations | MergeVista";
 const description = "Why IT separation readiness must connect application migration with contracts, entitlements, vendor consent, deployment rights and evidence.";
 const path = "/insights/application-move-license-may-not";
 const published = "2026-10-07";
-const image = "/insights/editorial-line-license-mobility-transparent.png";
+
 const socialImage = "/insights/social-license-mobility.png";
 const imageAlt = "Application moving while its commercial software license remains restricted";
 
-export const metadata: Metadata = {
-  title: seoTitle,
+export const metadata = articleMetadata({
+  title,
+  seoTitle,
   description,
-  alternates: { canonical: `https://www.mergevista.com${path}` },
-  openGraph: { title, description, type: "article", url: `https://www.mergevista.com${path}`, publishedTime: published, images: [{ url: socialImage, width: 1200, height: 630, alt: imageAlt }] },
-  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
-};
+  path,
+  published,
+  image: { url: socialImage, width: 1200, height: 630, alt: imageAlt },
+});
 
 const entitlementExamples = [
   "A specific number of users",
@@ -91,9 +91,13 @@ const readinessEvidence = [
 export default function ApplicationLicenseArticle() { return <main className="min-h-screen bg-white text-zinc-950">
   <ArticleStructuredData title={title} description={description} path={path} published={published} image={socialImage}/>
   <SiteHeader/>
-  <ArticleHero category={<>SOFTWARE LICENSING · 12 MIN READ</>} title={<>The Application Can Move. The License May Not.</>} description={<>Technical migration readiness does not prove that the buyer has the commercial and operational right to use the software.</>} date={<>October 7, 2026</>} image={image} imageAlt={imageAlt}/>
-  <ArticleTakeaway><p>An application is ready only when the buyer has the technology, data, access, support and contractual rights required to operate it.</p></ArticleTakeaway>
-  <ArticleBody>
+  <EditorialArticle
+    slug="application-move-license-may-not"
+    title={<>The Application Can Move. The License May Not.</>}
+    description={<>Technical migration readiness does not prove that the buyer has the commercial and operational right to use the software.</>}
+    date={<>October 7, 2026</>}
+    takeaway={<p>An application is ready only when the buyer has the technology, data, access, support and contractual rights required to operate it.</p>}
+  >
     <p className="article-lead">In an IT separation, application planning often begins with a familiar set of questions.</p>
     <p>Is the application moving to the buyer? Will it remain temporarily with the seller? Does it need to be cloned, rebuilt, replaced, or retired? What infrastructure does it require? How much data needs to move? When can it be included in a migration wave?</p>
     <p>The application disposition is agreed. The technical team develops a solution. The migration date is added to the plan.</p>
@@ -209,8 +213,8 @@ export default function ApplicationLicenseArticle() { return <main className="mi
     <p>Contracts and licenses should not sit at the edge of the IT separation plan. They are part of the application disposition, the migration strategy, the Day 1 solution and the TSA exit.</p>
     <p>The application may be able to move.</p>
     <p><strong>Before it does, make sure the right to use it can move too.</strong></p>
-  </ArticleBody>
-  <RelatedInsights current="application-move-license-may-not" productHref="/ai-capabilities" productLabel="Explore contract intelligence"/>
-  <ArticleCta eyebrow={<>COMMERCIAL AND TECHNICAL READINESS</>} title={<>Connect every application to the rights required to operate it.</>}/>
-  <SiteFooter theme="dark"/>
+  </EditorialArticle>
+  <RelatedInsights layout="editorial" current="application-move-license-may-not" productHref="/platform#ai-capabilities" productLabel="Explore AI for contracts and licenses"/>
+  <EditorialArticleCta eyebrow={<>COMMERCIAL AND TECHNICAL READINESS</>} title={<>Connect every application to the rights required to operate it.</>}/>
+  <SiteFooter bordered/>
 </main> }

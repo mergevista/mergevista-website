@@ -3,12 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./login.module.css";
 import { brand, supportMailto } from "../lib/brand";
+import { pageMetadata } from "../lib/seo";
 
 export const metadata: Metadata = {
-  title: "Secure Workspace Sign In | MergeVista",
-  description: "Sign in to your secure MergeVista workspace to access governed M&A transition records, operational inventories, workstream plans and readiness evidence.",
-  alternates: { canonical: "https://www.mergevista.com/login" },
-  robots: { index: false, follow: false },
+  ...pageMetadata(
+    "Secure Workspace Sign In | MergeVista",
+    "Sign in to your MergeVista workspace to access governed M&A transition records, workstream plans and readiness evidence.",
+    "/login",
+  ),
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 
 export default function LoginPage() {

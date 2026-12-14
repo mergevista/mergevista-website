@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import { articleMetadata } from "../../lib/seo";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ArticleStructuredData from "../ArticleStructuredData";
-import ArticleHero from "../ArticleHero";
-import { ArticleBody, ArticleCta, ArticleTakeaway } from "../ArticleLayout";
+import EditorialArticle, { EditorialArticleCta } from "../EditorialArticle";
 import RelatedInsights from "../RelatedInsights";
 import localStyles from "../why-day-1-readiness-fails/day-one.module.css";
 
@@ -12,17 +11,18 @@ const seoTitle = "Data Separation in IT Divestitures | MergeVista";
 const description = "Why divestiture data separation requires business-owned scope, retention, privacy, dependency and usability decisions—not merely a database extract.";
 const path = "/insights/data-separation-not-database-extract";
 const published = "2026-09-30";
-const image = "/insights/editorial-line-data-separation-transparent.png";
+
 const socialImage = "/insights/social-data-separation.png";
 const imageAlt = "Shared enterprise data separating into governed buyer and seller environments";
 
-export const metadata: Metadata = {
-  title: seoTitle,
+export const metadata = articleMetadata({
+  title,
+  seoTitle,
   description,
-  alternates: { canonical: `https://www.mergevista.com${path}` },
-  openGraph: { title, description, type: "article", url: `https://www.mergevista.com${path}`, publishedTime: published, images: [{ url: socialImage, width: 1200, height: 630, alt: imageAlt }] },
-  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
-};
+  path,
+  published,
+  image: { url: socialImage, width: 1200, height: 630, alt: imageAlt },
+});
 
 const applicationQuestions = [
   "Which historical transactions must move?",
@@ -81,9 +81,13 @@ const discoveryChecklist = [
 export default function DataSeparationArticle() { return <main className="min-h-screen bg-white text-zinc-950">
   <ArticleStructuredData title={title} description={description} path={path} published={published} image={socialImage}/>
   <SiteHeader/>
-  <ArticleHero category={<>DATA SEPARATION · 9 MIN READ</>} title={<>Data Separation Is Not a Database Extract</>} description={<>The difficult part is not moving records. It is defining what each company needs to operate—and proving the separation is complete.</>} date={<>September 30, 2026</>} image={image} imageAlt={imageAlt}/>
-  <ArticleTakeaway><p>A technical team can build an accurate extract of an incorrectly defined scope. Data separation succeeds only when business-owned rules, dependencies and end-to-end usability are proven.</p></ArticleTakeaway>
-  <ArticleBody>
+  <EditorialArticle
+    slug="data-separation-not-database-extract"
+    title={<>Data Separation Is Not a Database Extract</>}
+    description={<>The difficult part is not moving records. It is defining what each company needs to operate—and proving the separation is complete.</>}
+    date={<>September 30, 2026</>}
+    takeaway={<p>A technical team can build an accurate extract of an incorrectly defined scope. Data separation succeeds only when business-owned rules, dependencies and end-to-end usability are proven.</p>}
+  >
     <p className="article-lead">When an application is moving as part of a divestiture, the conversation about data often starts with a deceptively simple question:</p>
     <blockquote>“Can we extract the buyer’s data?”</blockquote>
     <p>That sounds like a technical task. Identify the relevant records, export them, load them into the new environment, reconcile the totals, and move on.</p>
@@ -171,8 +175,8 @@ export default function DataSeparationArticle() { return <main className="min-h-
     <p>That requires more than database skills. It requires connected decisions across the business, applications, infrastructure, security, legal, contracts, reporting, migration, and TSA teams.</p>
     <p>A clean extract is useful.</p>
     <p><strong>A defensible, usable, and operationally complete separation is the real outcome.</strong></p>
-  </ArticleBody>
-  <RelatedInsights current="data-separation-not-database-extract" productHref="/solutions" productLabel="Explore separation solutions"/>
-  <ArticleCta eyebrow={<>CONNECTED SEPARATION DECISIONS</>} title={<>Turn data scope into an operational separation plan.</>}/>
-  <SiteFooter theme="dark"/>
+  </EditorialArticle>
+  <RelatedInsights layout="editorial" current="data-separation-not-database-extract" productHref="/platform#separation-day-one" productLabel="Explore Separation & Day 1"/>
+  <EditorialArticleCta eyebrow={<>CONNECTED SEPARATION DECISIONS</>} title={<>Turn data scope into an operational separation plan.</>}/>
+  <SiteFooter bordered/>
 </main> }

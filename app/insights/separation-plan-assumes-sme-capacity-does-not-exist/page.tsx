@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import { articleMetadata } from "../../lib/seo";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ArticleStructuredData from "../ArticleStructuredData";
-import ArticleHero from "../ArticleHero";
-import { ArticleBody, ArticleCta, ArticleTakeaway } from "../ArticleLayout";
+import EditorialArticle, { EditorialArticleCta } from "../EditorialArticle";
 import RelatedInsights from "../RelatedInsights";
 import localStyles from "../why-day-1-readiness-fails/day-one.module.css";
 
@@ -12,17 +11,18 @@ const seoTitle = "SME Capacity in IT Separation Planning | MergeVista";
 const description = "Why IT separation plans fail when expert capacity is assumed rather than planned, and how teams can capture knowledge and protect the critical path.";
 const path = "/insights/separation-plan-assumes-sme-capacity-does-not-exist";
 const published = "2026-11-11";
-const image = "/insights/editorial-sme-capacity.svg";
+
 const socialImage = "/insights/social-sme-capacity.png";
 const imageAlt = "A critical subject-matter expert constrained by competing application, infrastructure, site, data, testing and migration workstreams";
 
-export const metadata: Metadata = {
-  title: seoTitle,
+export const metadata = articleMetadata({
+  title,
+  seoTitle,
   description,
-  alternates: { canonical: `https://www.mergevista.com${path}` },
-  openGraph: { title, description, type: "article", url: `https://www.mergevista.com${path}`, publishedTime: published, images: [{ url: socialImage, width: 1200, height: 630, alt: imageAlt }] },
-  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
-};
+  path,
+  published,
+  image: { url: socialImage, width: 1200, height: 630, alt: imageAlt },
+});
 
 const smeDemand = [
   "Validate application, infrastructure, site and data inventories",
@@ -46,18 +46,13 @@ export default function SmeCapacityArticle() {
     <main className="min-h-screen bg-white text-zinc-950">
       <ArticleStructuredData title={title} description={description} path={path} published={published} image={socialImage} />
       <SiteHeader />
-      <ArticleHero
-        category={<>PROGRAM CAPACITY · 12 MIN READ</>}
+      <EditorialArticle
+        slug="separation-plan-assumes-sme-capacity-does-not-exist"
         title={<>The Separation Plan Assumes SME Capacity That Does Not Exist</>}
         description={<>The task may be on the plan. The scarce knowledge required to complete it usually is not.</>}
         date={<>November 11, 2026</>}
-        image={image}
-        imageAlt={imageAlt}
-      />
-      <ArticleTakeaway>
-        <p>SME availability is not an administrative inconvenience. It is a program dependency—and when the plan assumes capacity that does not exist, the risk is already built into the schedule.</p>
-      </ArticleTakeaway>
-      <ArticleBody>
+        takeaway={<p>SME availability is not an administrative inconvenience. It is a program dependency—and when the plan assumes capacity that does not exist, the risk is already built into the schedule.</p>}
+      >
         <p className="article-lead">Most IT separation plans are built around applications, infrastructure, sites, users, data, contracts and migration waves.</p>
         <p>Each workstream has activities, milestones, dependencies and owners. The plan may run into thousands of lines and appear to account for every major deliverable.</p>
         <p>But one dependency is often missing: the availability of the people who actually understand how the business and technology operate.</p>
@@ -131,10 +126,10 @@ export default function SmeCapacityArticle() {
         <p>Most importantly, it respects the people who are keeping the business running while also helping the organization separate.</p>
         <p>SME availability is not an administrative inconvenience. It is a program dependency.</p>
         <p>And when the separation plan assumes capacity that does not exist, the risk is already built into the plan.</p>
-      </ArticleBody>
-      <RelatedInsights current="separation-plan-assumes-sme-capacity-does-not-exist" productHref="/platform" productLabel="Explore connected transaction knowledge" />
-      <ArticleCta eyebrow={<>PROTECT THE CRITICAL PATH</>} title={<>Capture knowledge once. Reuse it across the transaction.</>} />
-      <SiteFooter theme="dark" />
+      </EditorialArticle>
+      <RelatedInsights layout="editorial" current="separation-plan-assumes-sme-capacity-does-not-exist" productHref="/platform" productLabel="Explore connected transaction knowledge" />
+      <EditorialArticleCta eyebrow={<>PROTECT THE CRITICAL PATH</>} title={<>Capture knowledge once. Reuse it across the transaction.</>} />
+      <SiteFooter bordered />
     </main>
   );
 }

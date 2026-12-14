@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import { articleMetadata } from "../../lib/seo";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ArticleStructuredData from "../ArticleStructuredData";
-import ArticleHero from "../ArticleHero";
-import { ArticleBody, ArticleCta, ArticleTakeaway } from "../ArticleLayout";
+import EditorialArticle, { EditorialArticleCta } from "../EditorialArticle";
 import RelatedInsights from "../RelatedInsights";
 import localStyles from "../why-day-1-readiness-fails/day-one.module.css";
 
@@ -11,16 +10,20 @@ const title = "Application Disposition: Where Separation Strategy Becomes Execut
 const seoTitle = "Application Disposition in IT Separation | MergeVista";
 const description = "Why application disposition is more than an inventory field—and how it shapes data, infrastructure, contracts, TSAs, migration waves and operational readiness.";
 const path = "/insights/application-disposition-separation-strategy-execution";
-const image = "/insights/editorial-line-application-disposition-transparent.png";
+
 const socialImage = "/insights/social-application-disposition.png";
 const imageAlt = "Enterprise application connected to multiple governed disposition pathways";
 
-export const metadata: Metadata = {
-  title: seoTitle, description,
-  alternates: { canonical: `https://www.mergevista.com${path}` },
-  openGraph: { title, description, type: "article", url: `https://www.mergevista.com${path}`, publishedTime: "2026-09-07", images: [{ url: socialImage, width: 1200, height: 630, alt: imageAlt }] },
-  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
-};
+const published = "2026-09-07";
+
+export const metadata = articleMetadata({
+  title,
+  seoTitle,
+  description,
+  path,
+  published,
+  image: { url: socialImage, width: 1200, height: 630, alt: imageAlt },
+});
 
 const dispositionOptions = ["Transfer with the business", "Be migrated to the buyer’s environment", "Be cloned or logically separated", "Remain with the seller and be provided under a TSA", "Be replaced by an existing buyer platform", "Be replaced by a newly implemented solution", "Be consolidated with another application", "Be retired after data is archived", "Remain temporarily while a longer-term decision is implemented"];
 const dataQuestions = ["What data belongs to the separated business", "Whether the data is dedicated or commingled", "What historical information is required", "What legal and regulatory retention requirements apply", "Whether data can be transferred", "How the data will be extracted, cleansed, migrated, or archived", "How the result will be reconciled and approved", "What access is required after the application is retired"];
@@ -35,10 +38,14 @@ const practicalModel = [
   ["5. What proves the disposition is complete?", "Define the evidence required: migrated data, tested interfaces, effective licenses, business acceptance, operational support, removed seller access, or confirmed retirement."],
 ];
 
-export default function ApplicationDispositionArticle(){return <main className="min-h-screen bg-white text-zinc-950"><ArticleStructuredData title={title} description={description} path={path} published="2026-09-07" image={socialImage}/><SiteHeader/>
-  <ArticleHero category={<>APPLICATION STRATEGY · 12 MIN READ</>} title={<>Application disposition: Where separation strategy becomes execution</>} description={<>Disposition is not an inventory update. It is a business and technology decision that shapes almost every part of the separation.</>} date={<>September 7, 2026</>} image={image} imageAlt={imageAlt}/>
-  <ArticleTakeaway><p>The objective is not to migrate every application the business uses. It is to provide every capability the separated organization needs—with the right technology, environment, and timing.</p></ArticleTakeaway>
-  <ArticleBody>
+export default function ApplicationDispositionArticle(){return <main className="min-h-screen bg-white text-zinc-950"><ArticleStructuredData title={title} description={description} path={path} published={published} image={socialImage}/><SiteHeader/>
+  <EditorialArticle
+    slug="application-disposition-separation-strategy-execution"
+    title={<>Application disposition: Where separation strategy becomes execution</>}
+    description={<>Disposition is not an inventory update. It is a business and technology decision that shapes almost every part of the separation.</>}
+    date={<>September 7, 2026</>}
+    takeaway={<p>The objective is not to migrate every application the business uses. It is to provide every capability the separated organization needs—with the right technology, environment, and timing.</p>}
+  >
     <p className="article-lead">Application disposition is one of the most important decisions in an IT separation.</p>
     <p>It is also one of the most misunderstood.</p>
     <p>In many programs, disposition appears as a column in the application inventory. Each application is marked with a value such as migrate, transfer, replace, retire, retain, clone, or TSA.</p><p>Once the field is populated, the application is considered assessed.</p>
@@ -107,8 +114,8 @@ export default function ApplicationDispositionArticle(){return <main className="
 
     <h2>Final thought</h2>
     <p>Application disposition is where separation strategy becomes real.</p><p>Every disposition decision creates work—or removes it. It shapes the TSA, infrastructure build, data migration, contract strategy, testing scope, migration waves, support model, cost, and timeline.</p><p>A good decision simplifies the separation and moves the buyer toward a sustainable future state.</p><p>A weak decision shifts uncertainty into execution, where it becomes more expensive and more difficult to resolve.</p><p>The objective is not to migrate every application the business uses.</p><p>It is to provide every business capability the separated organization needs—with the right technology, in the right environment, at the right time.</p><p><strong>That is why application disposition should never be treated as just another column in the inventory.</strong></p>
-  </ArticleBody>
-  <RelatedInsights current="application-disposition-separation-strategy-execution" productHref="/solutions" productLabel="Explore MergeVista solutions" />
-  <ArticleCta eyebrow={<>TURN STRATEGY INTO EXECUTION</>} title={<>Connect every application decision to the dependencies, evidence and actions required to complete it.</>}/>
-  <SiteFooter theme="dark"/>
+  </EditorialArticle>
+  <RelatedInsights layout="editorial" current="application-disposition-separation-strategy-execution" productHref="/platform#separation-day-one" productLabel="Explore Separation & Day 1" />
+  <EditorialArticleCta eyebrow={<>TURN STRATEGY INTO EXECUTION</>} title={<>Connect every application decision to the dependencies, evidence and actions required to complete it.</>}/>
+  <SiteFooter bordered/>
 </main>}

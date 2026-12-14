@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import { articleMetadata } from "../../lib/seo";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ArticleStructuredData from "../ArticleStructuredData";
-import ArticleHero from "../ArticleHero";
-import { ArticleBody, ArticleCta, ArticleTakeaway } from "../ArticleLayout";
+import EditorialArticle, { EditorialArticleCta } from "../EditorialArticle";
 import RelatedInsights from "../RelatedInsights";
 import localStyles from "../why-day-1-readiness-fails/day-one.module.css";
 
@@ -13,25 +12,19 @@ const description =
   "Why application migration alone does not create operational independence—and how interfaces, dependencies and business flows determine separation readiness.";
 const path = "/insights/application-not-separation-boundary-interface-is";
 const published = "2026-11-04";
-const image = "/insights/editorial-line-interface-boundary-transparent.png";
+
 const socialImage = "/insights/social-interface-boundary.png";
 const imageAlt =
   "An application connected through interfaces to systems and operational dependencies across a seller-buyer separation boundary";
 
-export const metadata: Metadata = {
-  title: seoTitle,
+export const metadata = articleMetadata({
+  title,
+  seoTitle,
   description,
-  alternates: { canonical: `https://www.mergevista.com${path}` },
-  openGraph: {
-    title,
-    description,
-    type: "article",
-    url: `https://www.mergevista.com${path}`,
-    publishedTime: published,
-    images: [{ url: socialImage, width: 1200, height: 630, alt: imageAlt }],
-  },
-  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
-};
+  path,
+  published,
+  image: { url: socialImage, width: 1200, height: 630, alt: imageAlt },
+});
 
 const interfaceQuestions = [
   "What are the source and target systems?",
@@ -58,18 +51,13 @@ export default function InterfaceBoundaryArticle() {
     <main className="min-h-screen bg-white text-zinc-950">
       <ArticleStructuredData title={title} description={description} path={path} published={published} image={socialImage} />
       <SiteHeader />
-      <ArticleHero
-        category={<>APPLICATION DEPENDENCIES · 11 MIN READ</>}
+      <EditorialArticle
+        slug="application-not-separation-boundary-interface-is"
         title={<>The Application Is Not the Separation Boundary. The Interface Is.</>}
         description={<>An application can move successfully and still leave the business process behind. Operational independence begins where its dependencies do.</>}
         date={<>November 4, 2026</>}
-        image={image}
-        imageAlt={imageAlt}
-      />
-      <ArticleTakeaway>
-        <p>A migration wave is not ready because every application is green. It is ready when the required business flows can operate across the temporary architecture after cutover.</p>
-      </ArticleTakeaway>
-      <ArticleBody>
+        takeaway={<p>A migration wave is not ready because every application is green. It is ready when the required business flows can operate across the temporary architecture after cutover.</p>}
+      >
         <p className="article-lead">In most IT separation programs, applications become the primary unit of planning.</p>
         <p>We build an application inventory. We assign a disposition to each application. We decide whether it will move, be replicated, replaced, retired, or remain with the seller. We then organize migration waves around those decisions.</p>
         <p>This is necessary—but it is not enough.</p>
@@ -146,10 +134,10 @@ export default function InterfaceBoundaryArticle() {
         <p>When those elements are managed together, teams can see whether an application will simply move—or whether it will actually work after it moves.</p>
         <p>Because in an IT separation, moving the application is only part of the job.</p>
         <p>The separation boundary is where its dependencies begin.</p>
-      </ArticleBody>
-      <RelatedInsights current="application-not-separation-boundary-interface-is" productHref="/platform" productLabel="Explore connected separation execution" />
-      <ArticleCta eyebrow={<>MANAGE THE FLOW, NOT JUST THE ASSET</>} title={<>An application can move successfully and still leave the business process behind.</>} />
-      <SiteFooter theme="dark" />
+      </EditorialArticle>
+      <RelatedInsights layout="editorial" current="application-not-separation-boundary-interface-is" productHref="/platform" productLabel="Explore connected separation execution" />
+      <EditorialArticleCta eyebrow={<>MANAGE THE FLOW, NOT JUST THE ASSET</>} title={<>An application can move successfully and still leave the business process behind.</>} />
+      <SiteFooter bordered />
     </main>
   );
 }

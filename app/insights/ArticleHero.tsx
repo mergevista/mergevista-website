@@ -21,7 +21,6 @@ export default function ArticleHero({
 }) {
   return (
     <header className="relative overflow-hidden border-b border-zinc-200 bg-[#fcfcfc]">
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)] bg-[size:72px_72px] opacity-[.28] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]" />
       <div className="relative mx-auto grid max-w-[1560px] gap-12 px-5 py-16 lg:grid-cols-[.92fr_1.08fr] lg:items-center lg:px-8 lg:py-24">
         <div>
           <Link

@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import { articleMetadata } from "../../lib/seo";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ArticleStructuredData from "../ArticleStructuredData";
-import ArticleHero from "../ArticleHero";
-import { ArticleBody, ArticleCta, ArticleTakeaway } from "../ArticleLayout";
+import EditorialArticle, { EditorialArticleCta } from "../EditorialArticle";
 import RelatedInsights from "../RelatedInsights";
 import localStyles from "../why-day-1-readiness-fails/day-one.module.css";
 
@@ -12,17 +11,18 @@ const seoTitle = "Stranded IT Costs After TSA Exit | MergeVista";
 const description = "Why TSA exit does not automatically remove stranded IT costs, and how teams can connect decommissioning, licenses, contracts and cloud resources to cost exit.";
 const path = "/insights/tsa-exit-not-cost-exit";
 const published = "2026-10-16";
-const image = "/insights/editorial-line-tsa-cost-exit-transparent.png";
+
 const socialImage = "/insights/social-tsa-cost-exit.png";
 const imageAlt = "Separated buyer and seller environments with duplicate infrastructure and ongoing costs remaining active";
 
-export const metadata: Metadata = {
-  title: seoTitle,
+export const metadata = articleMetadata({
+  title,
+  seoTitle,
   description,
-  alternates: { canonical: `https://www.mergevista.com${path}` },
-  openGraph: { title, description, type: "article", url: `https://www.mergevista.com${path}`, publishedTime: published, images: [{ url: socialImage, width: 1200, height: 630, alt: imageAlt }] },
-  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
-};
+  path,
+  published,
+  image: { url: socialImage, width: 1200, height: 630, alt: imageAlt },
+});
 
 const contractActions = [
   "What must be terminated?",
@@ -57,9 +57,13 @@ const costExitEvidence = [
 export default function TsaExitNotCostExitArticle() { return <main className="min-h-screen bg-white text-zinc-950">
   <ArticleStructuredData title={title} description={description} path={path} published={published} image={socialImage}/>
   <SiteHeader/>
-  <ArticleHero category={<>STRANDED IT COSTS · 11 MIN READ</>} title={<>TSA Exit Is Not Cost Exit: Where Stranded IT Costs Hide After Separation</>} description={<>Operational independence does not prove that the old environments, contracts, licenses and support costs have been removed.</>} date={<>October 16, 2026</>} image={image} imageAlt={imageAlt}/>
-  <ArticleTakeaway><p>TSA exit proves that the buyer can operate independently. Cost exit requires separate evidence that legacy technology and commercial commitments have been removed, resized or explicitly accepted.</p></ArticleTakeaway>
-  <ArticleBody>
+  <EditorialArticle
+    slug="tsa-exit-not-cost-exit"
+    title={<>TSA Exit Is Not Cost Exit: Where Stranded IT Costs Hide After Separation</>}
+    description={<>Operational independence does not prove that the old environments, contracts, licenses and support costs have been removed.</>}
+    date={<>October 16, 2026</>}
+    takeaway={<p>TSA exit proves that the buyer can operate independently. Cost exit requires separate evidence that legacy technology and commercial commitments have been removed, resized or explicitly accepted.</p>}
+  >
     <p className="article-lead">Exiting a TSA is an important milestone in any separation. It means the buyer can operate the service independently and no longer depends on the seller for that particular capability.</p>
     <p>But there is a common assumption that once the TSA ends, the cost associated with it also disappears.</p>
     <p><strong>That is not always the case.</strong></p>
@@ -143,8 +147,8 @@ export default function TsaExitNotCostExitArticle() { return <main className="mi
     <p>It is also:</p>
     <blockquote>“What has actually stopped, what are we still paying for, and who owns removing the remaining cost?”</blockquote>
     <p><strong>That is the difference between tracking a TSA exit and completing the separation.</strong></p>
-  </ArticleBody>
-  <RelatedInsights current="tsa-exit-not-cost-exit" productHref="/solutions" productLabel="Explore TSA management and exit"/>
-  <ArticleCta eyebrow={<>FROM TSA EXIT TO COST EXIT</>} title={<>Connect every exit milestone to the technology and commercial actions that remove the cost.</>}/>
-  <SiteFooter theme="dark"/>
+  </EditorialArticle>
+  <RelatedInsights layout="editorial" current="tsa-exit-not-cost-exit" productHref="/platform#tsa-management-exit" productLabel="Explore TSA management and exit"/>
+  <EditorialArticleCta eyebrow={<>FROM TSA EXIT TO COST EXIT</>} title={<>Connect every exit milestone to the technology and commercial actions that remove the cost.</>}/>
+  <SiteFooter bordered/>
 </main> }

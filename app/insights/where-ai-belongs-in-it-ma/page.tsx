@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import { articleMetadata } from "../../lib/seo";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ArticleStructuredData from "../ArticleStructuredData";
-import ArticleHero from "../ArticleHero";
-import { ArticleBody, ArticleCta, ArticleTakeaway } from "../ArticleLayout";
+import EditorialArticle, { EditorialArticleCta } from "../EditorialArticle";
 import RelatedInsights from "../RelatedInsights";
 import localStyles from "../why-day-1-readiness-fails/day-one.module.css";
 
@@ -11,16 +10,18 @@ const title = "Where AI Actually Belongs in IT M&A";
 const description = "Where AI adds value in IT M&A by organizing evidence, reconciling information and preparing decisions while keeping practitioners accountable.";
 const path = "/insights/where-ai-belongs-in-it-ma";
 const published = "2026-09-17";
-const image = "/insights/editorial-line-human-governed-ai-transparent.png";
+
 const socialImage = "/insights/social-human-governed-ai.png";
 const imageAlt = "AI organizing transaction evidence for accountable human approval";
 
-export const metadata: Metadata = {
-  title: `${title} | MergeVista Insights`, description,
-  alternates: { canonical: `https://www.mergevista.com${path}` },
-  openGraph: { title, description, type: "article", url: `https://www.mergevista.com${path}`, publishedTime: published, images: [{ url: socialImage, width: 1200, height: 630, alt: imageAlt }] },
-  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
-};
+export const metadata = articleMetadata({
+  title,
+  seoTitle: `${title} | MergeVista Insights`,
+  description,
+  path,
+  published,
+  image: { url: socialImage, width: 1200, height: 630, alt: imageAlt },
+});
 
 const aiActivities = [
   "extracting relevant information from contracts and technical documents",
@@ -55,9 +56,13 @@ const consequentialDecisions = [
 export default function WhereAiBelongsArticle() { return <main className="min-h-screen bg-white text-zinc-950">
   <ArticleStructuredData title={title} description={description} path={path} published={published} image={socialImage}/>
   <SiteHeader/>
-  <ArticleHero category={<>AI IN IT M&amp;A · 7 MIN READ</>} title={<>Where AI Actually Belongs in IT M&amp;A</>} description={<>AI should accelerate the analysis. It should not remove accountability from the decision.</>} date={<>September 17, 2026</>} image={image} imageAlt={imageAlt}/>
-  <ArticleTakeaway><p>The real opportunity for AI is reducing the enormous amount of work that happens before a good decision can be made—not making consequential transaction decisions for people.</p></ArticleTakeaway>
-  <ArticleBody>
+  <EditorialArticle
+    slug="where-ai-belongs-in-it-ma"
+    title={<>Where AI Actually Belongs in IT M&amp;A</>}
+    description={<>AI should accelerate the analysis. It should not remove accountability from the decision.</>}
+    date={<>September 17, 2026</>}
+    takeaway={<p>The real opportunity for AI is reducing the enormous amount of work that happens before a good decision can be made—not making consequential transaction decisions for people.</p>}
+  >
     <p className="article-lead">AI is becoming part of almost every technology conversation today, and M&amp;A is no exception.</p>
     <p>But in IT M&amp;A, I think the more important question is not whether AI can be used.</p>
     <p>It is where AI should actually be used.</p>
@@ -159,8 +164,8 @@ export default function WhereAiBelongsArticle() { return <main className="min-h-
     <p>Then let experienced practitioners make the decisions.</p>
     <p>That is where I believe AI actually belongs in IT M&amp;A.</p>
     <p><strong>AI should accelerate the analysis. It should not remove accountability from the decision.</strong></p>
-  </ArticleBody>
-  <RelatedInsights current="where-ai-belongs-in-it-ma" productHref="/ai-capabilities" productLabel="Explore AI capabilities"/>
-  <ArticleCta eyebrow={<>HUMAN-GOVERNED AI</>} title={<>Move from scattered information to accountable decisions.</>}/>
-  <SiteFooter theme="dark"/>
+  </EditorialArticle>
+  <RelatedInsights layout="editorial" current="where-ai-belongs-in-it-ma" productHref="/platform#ai-capabilities" productLabel="Explore AI capabilities"/>
+  <EditorialArticleCta eyebrow={<>HUMAN-GOVERNED AI</>} title={<>Move from scattered information to accountable decisions.</>}/>
+  <SiteFooter bordered/>
 </main> }

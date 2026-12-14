@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import JsonLd from "./components/JsonLd";
 import { brand } from "./lib/brand";
+import { pageMetadata } from "./lib/seo";
 
 const siteUrl = brand.websiteUrl;
 const title = "MergeVista | M&A Integration, Separation & TSA Execution";
 const description =
-  "MergeVista connects functional and technology workstreams, inventories, dependencies and governance across separation, integration, stabilization and TSA exit.";
+  "MergeVista is an AI-powered M&A execution platform for integration, separation, Day 1 readiness and TSA exit across functional and technology teams.";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,44 +22,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  ...pageMetadata(title, description, "/"),
   metadataBase: new URL(siteUrl),
-  title,
-  description,
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    url: siteUrl,
-    siteName: "MergeVista",
-    title,
-    description,
-    images: [
-      {
-        url: "/og-mergevista.png",
-        width: 1200,
-        height: 630,
-        alt: "MergeVista — M&A Integration, Separation and TSA Execution Platform",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-mergevista.png"],
-  },
   icons: {
     icon: [
       {
@@ -92,10 +58,12 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      name: brand.legalName,
+      name: brand.productName,
+      legalName: brand.legalName,
       url: siteUrl,
       logo: `${siteUrl}/brand/mergevista-favicon-512.png`,
       description,
+      sameAs: Object.values(brand.socialProfiles),
       address: {
         "@type": "PostalAddress",
         streetAddress: "9355 John W. Elliott Drive, Suite 25",
@@ -114,17 +82,6 @@ const structuredData = {
       publisher: { "@id": `${siteUrl}/#organization` },
       inLanguage: "en-US",
     },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${siteUrl}/#software`,
-      name: brand.productName,
-      applicationCategory: "BusinessApplication",
-      applicationSubCategory: "M&A integration, separation and TSA execution platform",
-      operatingSystem: "Web",
-      url: siteUrl,
-      description,
-      provider: { "@id": `${siteUrl}/#organization` },
-    },
   ],
 };
 
@@ -136,10 +93,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
+        <JsonLd data={structuredData} />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}

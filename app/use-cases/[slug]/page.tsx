@@ -102,7 +102,6 @@ export default async function UseCaseDetailPage({
       <UseCaseDetailStructuredData item={item} />
       <SiteHeader />
       <section className="relative overflow-hidden border-b border-zinc-200 bg-[#fcfcfc]">
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)] bg-[size:72px_72px] opacity-[0.28] [mask-image:linear-gradient(to_bottom,black,transparent_78%)]" />
         <div className="relative mx-auto grid max-w-[1560px] gap-14 px-5 py-20 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:px-8 lg:py-28">
           <div data-motion="hero-copy">
             <Badge className="gap-2 bg-white">

@@ -1,3 +1,7 @@
+import JsonLd from "../components/JsonLd";
+import { brand, canonicalUrl } from "../lib/brand";
+import { sitePreview } from "../lib/seo";
+
 type ArticleStructuredDataProps = {
   title: string;
   description: string;
@@ -13,40 +17,47 @@ export default function ArticleStructuredData({
   description,
   path,
   published,
-  image = "/og-mergevista.png",
+  image,
   authorName = "MergeVista Insights",
   authorPath = "/insights",
 }: ArticleStructuredDataProps) {
-  const url = `https://www.mergevista.com${path}`;
+  const url = canonicalUrl(path);
+  const isNews = path.startsWith("/news/");
+  const collection = isNews
+    ? { name: "Company News", path: "/news" }
+    : { name: "Insights", path: "/insights" };
   const data = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: title,
-    description,
-    datePublished: published,
-    dateModified: published,
-    image: `https://www.mergevista.com${image}`,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    author: {
-      "@type": "Organization",
-      name: authorName,
-      url: `https://www.mergevista.com${authorPath}`,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "MergeVista LLC",
-      url: "https://www.mergevista.com",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://www.mergevista.com/brand/mergevista-favicon-512.png",
+    "@graph": [
+      {
+        "@type": isNews ? "NewsArticle" : "Article",
+        "@id": `${url}#article`,
+        url,
+        headline: title,
+        description,
+        inLanguage: "en-US",
+        articleSection: collection.name,
+        datePublished: published,
+        ...(image && image !== sitePreview.url ? { image: [canonicalUrl(image)] } : {}),
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        author: {
+          "@type": "Organization",
+          name: authorName,
+          url: canonicalUrl(authorPath),
+        },
+        publisher: { "@id": `${brand.websiteUrl}/#organization` },
       },
-    },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: brand.websiteUrl },
+          { "@type": "ListItem", position: 2, name: collection.name, item: canonicalUrl(collection.path) },
+          { "@type": "ListItem", position: 3, name: title, item: url },
+        ],
+      },
+    ],
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
+  return <JsonLd data={data} />;
 }

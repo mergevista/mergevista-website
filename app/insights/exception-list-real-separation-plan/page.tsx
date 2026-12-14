@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import { articleMetadata } from "../../lib/seo";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ArticleStructuredData from "../ArticleStructuredData";
-import ArticleHero from "../ArticleHero";
-import { ArticleBody, ArticleCta, ArticleTakeaway } from "../ArticleLayout";
+import EditorialArticle, { EditorialArticleCta } from "../EditorialArticle";
 import RelatedInsights from "../RelatedInsights";
 import localStyles from "../why-day-1-readiness-fails/day-one.module.css";
 
@@ -13,25 +12,19 @@ const description =
   "Why exceptions—not standard migration paths—determine whether an IT separation will work, and how connected management helps the program finish.";
 const path = "/insights/exception-list-real-separation-plan";
 const published = "2026-10-26";
-const image = "/insights/editorial-line-exception-list-transparent.png";
+
 const socialImage = "/insights/social-exception-list.png";
 const imageAlt =
   "Migration workstreams connected around the hidden exceptions and dependencies that determine separation readiness";
 
-export const metadata: Metadata = {
-  title: seoTitle,
+export const metadata = articleMetadata({
+  title,
+  seoTitle,
   description,
-  alternates: { canonical: `https://www.mergevista.com${path}` },
-  openGraph: {
-    title,
-    description,
-    type: "article",
-    url: `https://www.mergevista.com${path}`,
-    publishedTime: published,
-    images: [{ url: socialImage, width: 1200, height: 630, alt: imageAlt }],
-  },
-  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
-};
+  path,
+  published,
+  image: { url: socialImage, width: 1200, height: 630, alt: imageAlt },
+});
 
 const exceptionQuestions = [
   "What business process is affected?",
@@ -66,18 +59,13 @@ export default function ExceptionListArticle() {
         image={socialImage}
       />
       <SiteHeader />
-      <ArticleHero
-        category={<>SEPARATION EXECUTION · 9 MIN READ</>}
+      <EditorialArticle
+        slug="exception-list-real-separation-plan"
         title={<>The Exception List Is the Real Separation Plan</>}
         description={<>The standard migration path helps the program move at scale. The exception process helps the program finish.</>}
         date={<>October 26, 2026</>}
-        image={image}
-        imageAlt={imageAlt}
-      />
-      <ArticleTakeaway>
-        <p>Readiness is not determined by the number of completed items. It is determined by the business impact of the incomplete ones.</p>
-      </ArticleTakeaway>
-      <ArticleBody>
+        takeaway={<p>Readiness is not determined by the number of completed items. It is determined by the business impact of the incomplete ones.</p>}
+      >
         <p className="article-lead">Most IT separation programs are designed around the standard path.</p>
         <p>Applications will be assessed, dispositioned, built, migrated, tested, and cut over. Users will receive new devices and accounts. Sites will move in waves. Infrastructure will be separated. Contracts and licenses will be transferred or replaced.</p>
         <p>The plan usually looks complete.</p>
@@ -185,17 +173,17 @@ export default function ExceptionListArticle() {
         <p>A separation plan may show hundreds of completed activities. But when the cutover date arrives, the question is much simpler:</p>
         <blockquote>What is still capable of stopping the business from operating?</blockquote>
         <p>The answer will usually be found in the exceptions.</p>
-      </ArticleBody>
-      <RelatedInsights
+      </EditorialArticle>
+      <RelatedInsights layout="editorial"
         current="exception-list-real-separation-plan"
         productHref="/platform"
         productLabel="Explore connected separation execution"
       />
-      <ArticleCta
+      <EditorialArticleCta
         eyebrow={<>MANAGE THE EXCEPTION, NOT JUST THE RECORD</>}
         title={<>The standard migration path helps the program move at scale. The exception process helps the program finish.</>}
       />
-      <SiteFooter theme="dark" />
+      <SiteFooter bordered />
     </main>
   );
 }

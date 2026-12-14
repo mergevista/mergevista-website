@@ -1,9 +1,5 @@
 import type { MetadataRoute } from "next";
 import { brand, canonicalUrl } from "./lib/brand";
-import { useCases } from "./use-cases/data";
-import { capabilityAreas } from "./capabilities/data";
-import { solutions } from "./solutions/data";
-import { aiCapabilities } from "./ai-capabilities/data";
 import { pilotAnnouncement } from "./news/pilot-announcement";
 
 export const dynamic = "force-static";
@@ -61,28 +57,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: canonicalUrl("/functional-workstreams"),
-      lastModified: new Date("2026-11-14"),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
       url: canonicalUrl("/product-demo"),
       lastModified: new Date("2026-10-29"),
       changeFrequency: "monthly",
       priority: 0.8,
-    },
-    ...capabilityAreas.map(({ slug }) => ({
-      url: canonicalUrl(`/capabilities/${slug}`),
-      lastModified: new Date("2026-09-29"),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    {
-      url: canonicalUrl("/solutions"),
-      lastModified: new Date("2026-08-28"),
-      changeFrequency: "monthly",
-      priority: 0.9,
     },
     {
       url: canonicalUrl("/services"),
@@ -96,36 +74,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
-    ...solutions.map(({ slug }) => ({
-      url: canonicalUrl(`/solutions/${slug}`),
-      lastModified: new Date("2026-10-04"),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    {
-      url: canonicalUrl("/use-cases"),
-      lastModified: new Date("2026-09-22"),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    ...useCases.map(({ slug }) => ({
-      url: canonicalUrl(`/use-cases/${slug}`),
-      lastModified: new Date("2026-09-22"),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    {
-      url: canonicalUrl("/ai-capabilities"),
-      lastModified: new Date("2026-08-28"),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    ...aiCapabilities.map(({ slug }) => ({
-      url: canonicalUrl(`/ai-capabilities/${slug}`),
-      lastModified: new Date("2026-10-04"),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
     {
       url: canonicalUrl("/insights"),
       lastModified: new Date("2026-11-21"),

@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import { articleMetadata } from "../../lib/seo";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ArticleStructuredData from "../ArticleStructuredData";
-import ArticleHero from "../ArticleHero";
-import { ArticleBody, ArticleCta, ArticleTakeaway } from "../ArticleLayout";
+import EditorialArticle, { EditorialArticleCta } from "../EditorialArticle";
 import RelatedInsights from "../RelatedInsights";
 import localStyles from "../why-day-1-readiness-fails/day-one.module.css";
 
@@ -12,17 +11,18 @@ const seoTitle = "Technology Due Diligence for Business Sellers | MergeVista";
 const description = "How lower-middle-market companies can prepare technology inventories, cybersecurity evidence, contracts, costs and risks before buyer due diligence.";
 const path = "/insights/technology-ready-for-diligence";
 const published = "2026-09-23";
-const image = "/insights/editorial-line-diligence-readiness-transparent.png";
+
 const socialImage = "/insights/social-diligence-readiness.png";
 const imageAlt = "Technology records organized for buyer due diligence";
 
-export const metadata: Metadata = {
-  title: seoTitle,
+export const metadata = articleMetadata({
+  title,
+  seoTitle,
   description,
-  alternates: { canonical: `https://www.mergevista.com${path}` },
-  openGraph: { title, description, type: "article", url: `https://www.mergevista.com${path}`, publishedTime: published, images: [{ url: socialImage, width: 1200, height: 630, alt: imageAlt }] },
-  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
-};
+  path,
+  published,
+  image: { url: socialImage, width: 1200, height: 630, alt: imageAlt },
+});
 
 const inventoryFields = [
   "The business capability supported",
@@ -100,9 +100,13 @@ const readinessView = [
 export default function TechnologyReadyForDiligenceArticle() { return <main className="min-h-screen bg-white text-zinc-950">
   <ArticleStructuredData title={title} description={description} path={path} published={published} image={socialImage}/>
   <SiteHeader/>
-  <ArticleHero category={<>SELLER READINESS · 11 MIN READ</>} title={<>Your company is ready to sell. Is your technology ready for diligence?</>} description={<>Buyers are not expecting enterprise-scale technology. They are expecting to understand what they are buying.</>} date={<>September 23, 2026</>} image={image} imageAlt={imageAlt}/>
-  <ArticleTakeaway><p>Technology readiness does not mean eliminating every weakness before a sale. It means understanding the environment, being transparent about its risks, and showing the buyer that those risks can be managed.</p></ArticleTakeaway>
-  <ArticleBody>
+  <EditorialArticle
+    slug="technology-ready-for-diligence"
+    title={<>Your company is ready to sell. Is your technology ready for diligence?</>}
+    description={<>Buyers are not expecting enterprise-scale technology. They are expecting to understand what they are buying.</>}
+    date={<>September 23, 2026</>}
+    takeaway={<p>Technology readiness does not mean eliminating every weakness before a sale. It means understanding the environment, being transparent about its risks, and showing the buyer that those risks can be managed.</p>}
+  >
     <p className="article-lead">For many lower-middle-market companies, technology has evolved alongside the business.</p>
     <p>Applications were added when new capabilities were needed. Infrastructure changed as the company expanded. Cloud platforms replaced some older systems, while other systems continued to operate because they were stable and familiar.</p>
     <p>Important processes may depend on spreadsheets, local databases, shared drives, or integrations built several years ago. A small internal IT team may work closely with managed-service providers and software vendors to keep everything running.</p>
@@ -279,8 +283,8 @@ export default function TechnologyReadyForDiligenceArticle() { return <main clas
     <p>It means understanding the environment, being transparent about its risks, and showing the buyer that those risks can be managed.</p>
     <p>The company may be ready for a transaction.</p>
     <p><strong>The technology story should be ready with it.</strong></p>
-  </ArticleBody>
-  <RelatedInsights current="technology-ready-for-diligence" productHref="/platform" productLabel="Explore the MergeVista platform"/>
-  <ArticleCta eyebrow={<>PREPARE BEFORE DILIGENCE</>} title={<>Build a credible, connected view of the technology the buyer will evaluate.</>}/>
-  <SiteFooter theme="dark"/>
+  </EditorialArticle>
+  <RelatedInsights layout="editorial" current="technology-ready-for-diligence" productHref="/platform" productLabel="Explore the MergeVista platform"/>
+  <EditorialArticleCta eyebrow={<>PREPARE BEFORE DILIGENCE</>} title={<>Build a credible, connected view of the technology the buyer will evaluate.</>}/>
+  <SiteFooter bordered/>
 </main> }

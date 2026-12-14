@@ -1,0 +1,15 @@
+@media (prefers-reduced-motion: no-preference) {
+  .active {
+    animation: appear 260ms ease-out;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

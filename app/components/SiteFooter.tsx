@@ -8,7 +8,7 @@ type SiteFooterProps = { theme?: "light" | "dark"; bordered?: boolean };
 const SocialLinks = () => <div className={styles.socialLinks} aria-label="MergeVista social profiles">
   <a
   className={styles.socialLink}
-  href="https://www.linkedin.com/company/mergevista/"
+  href={brand.socialProfiles.linkedin}
   target="_blank"
   rel="noopener noreferrer"
   aria-label="MergeVista on LinkedIn (opens in a new tab)"
@@ -18,7 +18,7 @@ const SocialLinks = () => <div className={styles.socialLinks} aria-label="MergeV
   </a>
   <a
     className={styles.socialLink}
-    href="https://x.com/MergeVista"
+    href={brand.socialProfiles.x}
     target="_blank"
     rel="noopener noreferrer"
     aria-label="MergeVista on X (opens in a new tab)"
@@ -28,7 +28,7 @@ const SocialLinks = () => <div className={styles.socialLinks} aria-label="MergeV
   </a>
   <a
     className={styles.socialLink}
-    href="https://www.youtube.com/@MergeVista"
+    href={brand.socialProfiles.youtube}
     target="_blank"
     rel="noopener noreferrer"
     aria-label="MergeVista on YouTube (opens in a new tab)"
@@ -38,7 +38,7 @@ const SocialLinks = () => <div className={styles.socialLinks} aria-label="MergeV
   </a>
   <a
     className={styles.socialLink}
-    href="https://www.facebook.com/MergeVista/"
+    href={brand.socialProfiles.facebook}
     target="_blank"
     rel="noopener noreferrer"
     aria-label="MergeVista on Facebook (opens in a new tab)"
@@ -69,17 +69,14 @@ export default function SiteFooter({ theme = "light", bordered = true }: SiteFoo
           <div className={styles.linkGroup}>
             <h2>Product</h2>
             <Link href="/platform">Platform</Link>
-            <Link href="/solutions">Solutions</Link>
-            <Link href="/functional-workstreams">Workstreams</Link>
             <Link href="/services">Services</Link>
-            <Link href="/ai-capabilities">AI Capabilities</Link>
             <Link href="/pricing">Pricing</Link>
           </div>
           <div className={styles.linkGroup}>
             <h2>Explore</h2>
-            <Link href="/use-cases">Use Cases</Link>
             <Link href="/insights">Insights</Link>
             <Link href="/about">Company</Link>
+            <Link href="/news">News</Link>
             <Link href="/guided-trial">Guided Trial</Link>
             <Link href="/contact">Contact</Link>
           </div>

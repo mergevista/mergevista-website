@@ -1,0 +1,16 @@
+.viewport { overflow: hidden; }
+.track { display: grid; --entry: 100%; --exit: -100%; }
+.track[data-direction="back"] { --entry: -100%; --exit: 100%; }
+.slide { grid-area: 1 / 1; min-width: 0; padding: 1px; }
+.slide[data-state="idle"] { visibility: hidden; }
+.slide[data-state="active"] { z-index: 1; animation: enter 400ms ease-in-out both; }
+.slide[data-state="leaving"] { animation: leave 400ms ease-in-out both; }
+.control { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: .375rem; color: #dbeafe; cursor: pointer; }
+.control:hover { background: #ffffff1a; }
+.control:focus-visible { outline: 2px solid #bfdbfe; outline-offset: 2px; }
+@keyframes enter { from { transform: translateX(var(--entry)); } to { transform: translateX(0); } }
+@keyframes leave { from { transform: translateX(0); } to { transform: translateX(var(--exit)); } }
+@media (prefers-reduced-motion: reduce) {
+  .slide[data-state="active"], .slide[data-state="leaving"] { animation: none; }
+  .slide[data-state="leaving"] { visibility: hidden; }
+}

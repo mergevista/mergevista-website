@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import { articleMetadata } from "../../lib/seo";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ArticleStructuredData from "../ArticleStructuredData";
-import ArticleHero from "../ArticleHero";
-import { ArticleBody, ArticleCta, ArticleTakeaway } from "../ArticleLayout";
+import EditorialArticle, { EditorialArticleCta } from "../EditorialArticle";
 import RelatedInsights from "../RelatedInsights";
 import localStyles from "../why-day-1-readiness-fails/day-one.module.css";
 
@@ -11,24 +10,32 @@ const title = "From TSA Tracking to Evidence-Based TSA Exit";
 const seoTitle = "Evidence-Based TSA Exit Planning | MergeVista";
 const description = "How transaction teams preserve separation knowledge, connect TSA services to dependencies and use objective evidence to prove operational independence.";
 const path = "/insights/evidence-based-tsa-exit";
-const image = "/insights/editorial-line-tsa-evidence-transparent.png";
+
 const socialImage = "/insights/social-tsa-evidence.png";
 const imageAlt = "TSA obligations and evidence connected to an approved exit";
 
-export const metadata: Metadata = {
-  title: seoTitle, description,
-  alternates: { canonical: `https://www.mergevista.com${path}` },
-  openGraph: { title, description, type: "article", url: `https://www.mergevista.com${path}`, publishedTime: "2026-08-13", images: [{ url: socialImage, width: 1200, height: 630, alt: imageAlt }] },
-  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
-};
+const published = "2026-08-13";
+
+export const metadata = articleMetadata({
+  title,
+  seoTitle,
+  description,
+  path,
+  published,
+  image: { url: socialImage, width: 1200, height: 630, alt: imageAlt },
+});
 
 const applicationEvidence = ["The replacement or migrated application is operational", "Required users have access and appropriate roles", "Data has been migrated, reconciled and approved", "Interfaces have been rebuilt and tested", "Infrastructure and monitoring are operational", "Security controls have been validated", "Support procedures and ownership are established", "Contracts and licenses are effective", "Business acceptance has been documented", "Seller access and dependencies can be removed", "Cutover, rollback and stabilization plans are approved"];
 const knowledgePackage = ["The service to the business processes it supports", "The service to its applications, infrastructure, users, data, contracts and licenses", "The original separation assessment to the agreed TSA scope", "Key assumptions to identified risks and dependencies", "Exit prerequisites to accountable owners", "Exit criteria to the evidence required for approval"];
 
-export default function TsaExitArticle(){return <main className="min-h-screen bg-white text-zinc-950"><ArticleStructuredData title={title} description={description} path={path} published="2026-08-13" image={socialImage}/><SiteHeader/>
-  <ArticleHero category={<>TSA OPERATIONS · 9 MIN READ</>} title={<>From TSA tracking to evidence-based TSA exit</>} description={<>The TSA contains more separation intelligence than most buyers realize. Yet much of it is lost the moment the agreement is signed.</>} date={<>August 13, 2026</>} image={image} imageAlt={imageAlt}/>
-  <ArticleTakeaway><p>An exit date is a target. Exit evidence demonstrates that the underlying dependency has actually been removed and the buyer can operate independently.</p></ArticleTakeaway>
-  <ArticleBody>
+export default function TsaExitArticle(){return <main className="min-h-screen bg-white text-zinc-950"><ArticleStructuredData title={title} description={description} path={path} published={published} image={socialImage}/><SiteHeader/>
+  <EditorialArticle
+    slug="evidence-based-tsa-exit"
+    title={<>From TSA tracking to evidence-based TSA exit</>}
+    description={<>The TSA contains more separation intelligence than most buyers realize. Yet much of it is lost the moment the agreement is signed.</>}
+    date={<>August 13, 2026</>}
+    takeaway={<p>An exit date is a target. Exit evidence demonstrates that the underlying dependency has actually been removed and the buyer can operate independently.</p>}
+  >
     <p className="article-lead">Transition Service Agreements are among the most important—and most underused—sources of information in a divestiture.</p>
     <p>Before a TSA is finalized, the seller typically invests significant effort in understanding how the carved-out business operates. Teams perform detailed discovery, assess shared technology, identify logical and physical separation requirements, review contracts and licenses, determine allocation methods, estimate service volumes, define service levels and establish exit assumptions.</p>
     <p>That work may involve months of discussions among business, technology, finance, legal, procurement, tax and operational teams. The resulting TSA is therefore more than a commercial agreement. It represents a considerable body of separation knowledge.</p>
@@ -94,8 +101,8 @@ export default function TsaExitArticle(){return <main className="min-h-screen bg
     <p>A TSA tracker tells you which services exist, what they cost and when they are expected to end.</p>
     <p>An evidence-based TSA exit model tells you whether the underlying dependency has actually been removed.</p>
     <p><strong>That is the difference between tracking an agreement and executing a separation.</strong></p>
-  </ArticleBody>
-  <RelatedInsights current="evidence-based-tsa-exit" productHref="/solutions" productLabel="Explore MergeVista solutions" />
-  <ArticleCta eyebrow={<>PROVE OPERATIONAL INDEPENDENCE</>} title={<>Connect every TSA obligation to the evidence required for exit.</>}/>
-  <SiteFooter theme="dark"/>
+  </EditorialArticle>
+  <RelatedInsights layout="editorial" current="evidence-based-tsa-exit" productHref="/platform#tsa-management-exit" productLabel="Explore TSA management and exit" />
+  <EditorialArticleCta eyebrow={<>PROVE OPERATIONAL INDEPENDENCE</>} title={<>Connect every TSA obligation to the evidence required for exit.</>}/>
+  <SiteFooter bordered/>
 </main>}

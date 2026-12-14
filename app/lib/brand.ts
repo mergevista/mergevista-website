@@ -3,6 +3,12 @@ export const brand = {
   legalName: "MergeVista LLC",
   tagline: "M&A Integration, Separation and TSA Execution Platform",
   websiteUrl: "https://www.mergevista.com",
+  socialProfiles: {
+    linkedin: "https://www.linkedin.com/company/mergevista/",
+    x: "https://x.com/MergeVista",
+    youtube: "https://www.youtube.com/@MergeVista",
+    facebook: "https://www.facebook.com/MergeVista/",
+  },
   supportEmail: "support@mergevista.com",
   copyrightYear: 2026,
   governingLaw: "Texas",

@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import { articleMetadata } from "../../lib/seo";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ArticleStructuredData from "../ArticleStructuredData";
-import ArticleHero from "../ArticleHero";
-import { ArticleBody, ArticleCta, ArticleTakeaway } from "../ArticleLayout";
+import EditorialArticle, { EditorialArticleCta } from "../EditorialArticle";
 import RelatedInsights from "../RelatedInsights";
 import localStyles from "../why-day-1-readiness-fails/day-one.module.css";
 
@@ -13,30 +12,19 @@ const description =
   "How separation teams can identify, disposition, test and reconcile business transactions that begin before cutover and finish after it.";
 const path = "/insights/business-does-not-pause-for-cutover";
 const published = "2026-11-21";
-const image = "/insights/editorial-in-flight-transactions.svg";
+
 const socialImage = "/insights/social-in-flight-transactions.png";
 const imageAlt =
   "A shipment beginning before an IT separation cutover and completing in the new environment after cutover";
 
-export const metadata: Metadata = {
-  title: seoTitle,
+export const metadata = articleMetadata({
+  title,
+  seoTitle,
   description,
-  alternates: { canonical: `https://www.mergevista.com${path}` },
-  openGraph: {
-    title,
-    description,
-    type: "article",
-    url: `https://www.mergevista.com${path}`,
-    publishedTime: published,
-    images: [{ url: socialImage, width: 1200, height: 630, alt: imageAlt }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [socialImage],
-  },
-};
+  path,
+  published,
+  image: { url: socialImage, width: 1200, height: 630, alt: imageAlt },
+});
 
 const transactionExamples = [
   "Goods received but not invoiced",
@@ -130,18 +118,13 @@ export default function InFlightTransactionsArticle() {
         image={socialImage}
       />
       <SiteHeader />
-      <ArticleHero
-        category={<>CUTOVER READINESS · 15 MIN READ</>}
+      <EditorialArticle
+        slug="business-does-not-pause-for-cutover"
         title={<>The Business Does Not Pause for Cutover: Managing Transactions in Flight</>}
         description={<>A technically successful migration is not enough if the business cannot complete the transactions already in motion.</>}
         date={<>November 21, 2026</>}
-        image={image}
-        imageAlt={imageAlt}
-      />
-      <ArticleTakeaway>
-        <p>Transactions cross the separation boundary even when technology does not. Cutover planning must account for the orders, shipments, invoices, payments and other business activity that begins before the transition and finishes after it.</p>
-      </ArticleTakeaway>
-      <ArticleBody>
+        takeaway={<p>Transactions cross the separation boundary even when technology does not. Cutover planning must account for the orders, shipments, invoices, payments and other business activity that begins before the transition and finishes after it.</p>}
+      >
         <p className="article-lead">Most IT separation cutover plans are built around technology: applications are migrated, data is loaded, users are moved, interfaces are redirected and technical teams validate the new environment.</p>
         <p>But the business does not pause while those activities take place. Orders are processed. Products are manufactured. Shipments move between countries. Invoices are approved. Payments are already in progress.</p>
         <p>Some of these transactions begin before cutover and finish after it. They cross the separation boundary even when the technology does not.</p>
@@ -220,17 +203,17 @@ export default function InFlightTransactionsArticle() {
         </ol>
         <p>A technically successful migration is not enough if the business cannot complete the transactions already in motion.</p>
         <p><strong>The business does not pause for cutover. The separation plan must be ready for everything that crosses it.</strong></p>
-      </ArticleBody>
-      <RelatedInsights
+      </EditorialArticle>
+      <RelatedInsights layout="editorial"
         current="business-does-not-pause-for-cutover"
         productHref="/platform"
         productLabel="Explore connected cutover execution"
       />
-      <ArticleCta
+      <EditorialArticleCta
         eyebrow={<>PROTECT BUSINESS CONTINUITY</>}
         title={<>Plan the cutover around the transactions already in motion.</>}
       />
-      <SiteFooter theme="dark" />
+      <SiteFooter bordered />
     </main>
   );
 }

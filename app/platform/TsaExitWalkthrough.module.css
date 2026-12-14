@@ -1,0 +1,26 @@
+.stage {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.stage[data-active="true"] {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage {
+    transform: translateY(5px);
+    transition: opacity 320ms ease, transform 320ms ease, visibility 0s linear 320ms;
+  }
+
+  .stage[data-active="true"] {
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+}

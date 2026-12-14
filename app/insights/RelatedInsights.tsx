@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { marketingType as typeScale } from "../lib/marketingTypography";
 import styles from "./related-insights.module.css";
 
 const articles = [
@@ -181,20 +183,59 @@ const recommendations: Record<string, string[]> = {
 
 type Props = {
   current: string;
-  productHref?: "/platform" | "/solutions" | "/ai-capabilities" | "/solutions/tsa-management-exit";
+  layout?: "classic" | "editorial";
+  productHref?:
+    | "/platform"
+    | "/platform#separation-day-one"
+    | "/platform#tsa-management-exit"
+    | "/platform#ai-capabilities";
   productLabel?: string;
 };
 
 export default function RelatedInsights({
   current,
+  layout = "classic",
   productHref = "/platform",
   productLabel = "Explore the MergeVista platform",
 }: Props) {
+  // Enter section links with the hash already set so Platform can open the matching row.
+  const ProductLink = productHref.includes("#") ? "a" : Link;
   const related = (recommendations[current] ?? [])
     .map((slug) => articles.find((article) => article.slug === slug))
     .filter((article): article is (typeof articles)[number] =>
       Boolean(article),
     );
+
+  if (layout === "editorial") {
+    return (
+      <section aria-labelledby="related-insights-title" className="border-y border-zinc-200 bg-[#f6f8fc]">
+        <div className="mx-auto max-w-[1232px] px-5 py-8 lg:px-8 lg:py-12">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+            <h2 id="related-insights-title" className={`leading-tight ${typeScale.sectionTitle}`}>Related insights</h2>
+            <ProductLink href={productHref} className={`inline-flex min-h-9 items-center gap-2 text-[#1559a6] underline-offset-4 hover:underline ${typeScale.link}`}>
+              {productLabel} <ArrowRight aria-hidden="true" className="size-4" />
+            </ProductLink>
+          </div>
+          <ul className="grid divide-y divide-zinc-200 border-y border-zinc-200 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {related.map((article) => (
+              <li key={article.slug} className="min-w-0">
+                <Link
+                  href={`/insights/${article.slug}`}
+                  className="group flex h-full min-h-16 items-center justify-between gap-3 py-3 text-zinc-950 hover:text-[#1559a6] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#1559a6] md:px-4"
+                >
+                  <div className="min-w-0">
+                    <p className={`text-[#1559a6] ${typeScale.eyebrow}`}>{article.category}</p>
+                    <h3 className={`mt-1 leading-snug underline-offset-4 group-hover:underline ${typeScale.detailTitle}`}>{article.title}</h3>
+                  </div>
+                  <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-[#1559a6]" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -206,9 +247,9 @@ export default function RelatedInsights({
           <small>CONTINUE EXPLORING</small>
           <h2 id="related-insights-title">Related insights</h2>
         </div>
-        <Link href={productHref}>
+        <ProductLink href={productHref}>
           {productLabel} <span>→</span>
-        </Link>
+        </ProductLink>
       </div>
       <div className={styles.grid}>
         {related.map((article) => (

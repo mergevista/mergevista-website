@@ -1,121 +1,102 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Clock3 } from "lucide-react";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import DemoVideoCard from "../components/DemoVideoCard";
-import { Badge } from "../components/poc/badge";
+import JsonLd from "../components/JsonLd";
 import { Button } from "../components/poc/button";
-import { brand } from "../lib/brand";
+import { brand, canonicalUrl } from "../lib/brand";
+import { marketingType as typeScale } from "../lib/marketingTypography";
+import { productDemo } from "../lib/productDemo";
+import { pageMetadata } from "../lib/seo";
 
-const title = "MergeVista Product Demo | M&A Transition Execution";
+const title = "M&A Execution Platform Demo | MergeVista";
 const description =
-  "Watch a concise product tour of MergeVista and see how teams connect inventory, contracts, TSA management, program execution, reporting, and readiness.";
+  "Watch the 2-minute MergeVista product tour. Follow inventories, contracts, and execution plans through Day 1 readiness and TSA exit in one workspace.";
+const url = canonicalUrl(productDemo.path);
+const baseMetadata = pageMetadata(title, description, productDemo.path, productDemo.preview);
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/product-demo" },
+export const metadata = {
+  ...baseMetadata,
   openGraph: {
-    type: "video.other",
-    url: `${brand.websiteUrl}/product-demo`,
-    siteName: "MergeVista",
-    title,
-    description,
-    images: [
-      {
-        url: "/product/redesign-deal-execution-dashboard-landing.png",
-        width: 1672,
-        height: 941,
-        alt: "MergeVista deal execution dashboard",
-      },
-    ],
+    ...baseMetadata.openGraph,
+    type: "video.other" as const,
     videos: [
       {
-        url: "https://player.vimeo.com/video/1240902482?h=629b13653c",
+        url: productDemo.embedUrl,
         width: 1920,
         height: 1080,
         type: "text/html",
       },
     ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/product/redesign-deal-execution-dashboard-landing.png"],
-  },
 };
 
 const videoData = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
+  "@id": `${url}#video`,
   name: "MergeVista Product Demo",
+  url,
   description,
-  thumbnailUrl: [
-    "https://i.vimeocdn.com/video/2218804427-fd67c08017fb3b2ea323a6d38e1a14cadc83a9da4b39a28dfe5e4702d817980a-d_1280",
-  ],
-  uploadDate: "2026-10-29",
-  duration: "PT2M22S",
-  embedUrl: "https://player.vimeo.com/video/1240902482?h=629b13653c",
-  contentUrl: "https://vimeo.com/1240902482/629b13653c",
-  publisher: {
-    "@type": "Organization",
-    name: brand.legalName,
-    logo: {
-      "@type": "ImageObject",
-      url: `${brand.websiteUrl}/brand/mergevista-favicon-512.png`,
-    },
-  },
+  thumbnailUrl: [canonicalUrl(productDemo.preview.url)],
+  uploadDate: productDemo.uploaded,
+  duration: productDemo.duration,
+  embedUrl: productDemo.embedUrl,
+  inLanguage: "en-US",
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+  publisher: { "@id": `${brand.websiteUrl}/#organization` },
 };
 
 export default function ProductDemoPage() {
   return (
-    <main className="min-h-screen bg-[#fcfcfc] text-zinc-950">
+    <main className="min-h-screen bg-white text-zinc-950">
       <SiteHeader />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(videoData) }}
-      />
+      <JsonLd data={videoData} />
 
-      <section className="border-b border-zinc-200">
-        <div className="mx-auto max-w-[1440px] px-5 py-16 lg:px-8 lg:py-20">
-          <div className="mx-auto max-w-4xl text-center">
-            <Badge>MergeVista PRODUCT TOUR</Badge>
-            <h1 className="mt-6 text-[2.75rem] font-medium leading-[1.01] tracking-[-0.05em] sm:text-[clamp(3rem,5.2vw,5.25rem)]">
-              See connected IT M&amp;A execution in action.
+      <section aria-labelledby="product-demo-heading">
+        <div className="mx-auto max-w-[1024px] px-5 py-9 sm:py-12 lg:px-8 lg:py-14">
+          <header className="mx-auto max-w-[42rem] text-center">
+            <div className="flex items-center justify-center gap-3">
+              <span className={`text-[#1559a6] ${typeScale.eyebrow}`}>Product tour</span>
+              <span aria-hidden="true" className="h-3 w-px bg-zinc-300" />
+              <span className={`inline-flex items-center gap-1.5 text-zinc-600 ${typeScale.caption}`}>
+                <Clock3 aria-hidden="true" className="size-3.5" /> 2 min 22 sec
+              </span>
+            </div>
+            <h1 id="product-demo-heading" className={`mt-3 ${typeScale.heroTitle}`}>
+              See MergeVista in action
             </h1>
-            <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-zinc-600">
-              In just over two minutes, see how MergeVista connects the deal
-              baseline, commercial obligations, execution plans, risks,
-              reporting and readiness in one governed platform.
+            <p className={`mx-auto mt-3 max-w-[36rem] text-zinc-600 ${typeScale.lead}`}>
+              Follow a deal from inventory and contracts to execution plans, Day 1 readiness, and TSA exit.
             </p>
-          </div>
+          </header>
 
-          <div className="mx-auto mt-12 max-w-[1280px]">
-            <DemoVideoCard priority />
-          </div>
+          <figure className="mt-6 sm:mt-8">
+            <DemoVideoCard priority inlinePlayback />
+            <figcaption className={`mt-3 text-center text-zinc-500 ${typeScale.caption}`}>
+              Product walkthrough with illustrative sample data
+            </figcaption>
+          </figure>
 
-          <div className="mx-auto mt-8 flex max-w-[1280px] flex-col gap-5 border-t border-zinc-200 pt-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-zinc-600">
-              {["One connected transaction view", "Evidence-backed AI", "Readiness from Day 1 through TSA exit"].map((item) => (
-                <span key={item} className="flex items-center gap-2">
-                  <Check className="size-4 text-[#1559a6]" />
-                  {item}
-                </span>
-              ))}
+          <section aria-labelledby="guided-demo-heading" className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-xl border border-zinc-200 bg-[#f5f8fc] p-5 sm:px-7">
+            <div>
+              <h2 id="guided-demo-heading" className={typeScale.featureTitle}>Want a walkthrough for your deal?</h2>
+              <p className={`mt-1 text-zinc-600 ${typeScale.body}`}>
+                We’ll tailor it to your transaction and priorities.
+              </p>
             </div>
             <Button asChild size="lg" className="shrink-0">
               <Link href="/book-a-demo">
                 Book a guided demo
-                <ArrowRight />
+                <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-          </div>
+          </section>
         </div>
       </section>
 
-      <SiteFooter />
+      <SiteFooter bordered />
     </main>
   );
 }

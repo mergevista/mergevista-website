@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import { articleMetadata } from "../../lib/seo";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ArticleStructuredData from "../ArticleStructuredData";
-import ArticleHero from "../ArticleHero";
-import { ArticleBody, ArticleCta, ArticleTakeaway } from "../ArticleLayout";
+import EditorialArticle, { EditorialArticleCta } from "../EditorialArticle";
 import RelatedInsights from "../RelatedInsights";
 import localStyles from "../why-day-1-readiness-fails/day-one.module.css";
 
@@ -11,16 +10,20 @@ const title = "Everything Is Green—So Why Isn’t the Migration Wave Ready?";
 const seoTitle = "Migration Wave Readiness in IT M&A | MergeVista";
 const description = "Why green workstream status does not guarantee migration readiness, and how dependencies, business-process testing and evidence improve go/no-go decisions.";
 const path = "/insights/migration-wave-readiness";
-const image = "/insights/editorial-line-migration-readiness-transparent.png";
+
 const socialImage = "/insights/social-migration-readiness.png";
 const imageAlt = "Completed migration workstreams blocked by a hidden dependency";
 
-export const metadata: Metadata = {
-  title: seoTitle, description,
-  alternates: { canonical: `https://www.mergevista.com${path}` },
-  openGraph: { title, description, type: "article", url: `https://www.mergevista.com${path}`, publishedTime: "2026-09-11", images: [{ url: socialImage, width: 1200, height: 630, alt: imageAlt }] },
-  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
-};
+const published = "2026-09-11";
+
+export const metadata = articleMetadata({
+  title,
+  seoTitle,
+  description,
+  path,
+  published,
+  image: { url: socialImage, width: 1200, height: 630, alt: imageAlt },
+});
 
 const commonFailures = [
   "An application is migrated, but its service account remains in the seller’s identity environment.",
@@ -45,10 +48,14 @@ const waveQuestions = [
   "What evidence supports the recommendation to proceed?",
 ];
 
-export default function MigrationWaveReadinessArticle(){return <main className="min-h-screen bg-white text-zinc-950"><ArticleStructuredData title={title} description={description} path={path} published="2026-09-11" image={socialImage}/><SiteHeader/>
-  <ArticleHero category={<>MIGRATION READINESS · 11 MIN READ</>} title={<>Everything is green—so why isn’t the migration wave ready?</>} description={<>Workstream status can look reassuring while the operating outcome remains uncertain.</>} date={<>September 11, 2026</>} image={image} imageAlt={imageAlt}/>
-  <ArticleTakeaway><p>Everything can be green independently—and still fail collectively. A migration wave is ready only when the combined environment has been shown to support the business after cutover.</p></ArticleTakeaway>
-  <ArticleBody>
+export default function MigrationWaveReadinessArticle(){return <main className="min-h-screen bg-white text-zinc-950"><ArticleStructuredData title={title} description={description} path={path} published={published} image={socialImage}/><SiteHeader/>
+  <EditorialArticle
+    slug="migration-wave-readiness"
+    title={<>Everything is green—so why isn’t the migration wave ready?</>}
+    description={<>Workstream status can look reassuring while the operating outcome remains uncertain.</>}
+    date={<>September 11, 2026</>}
+    takeaway={<p>Everything can be green independently—and still fail collectively. A migration wave is ready only when the combined environment has been shown to support the business after cutover.</p>}
+  >
     <p className="article-lead">A few days before a migration wave, the status report often looks reassuring.</p>
     <p>Applications are green. Infrastructure is green. End-user computing is green. Network is green. Testing is green. The site team confirms that preparations are complete. The PMO reports that the wave is on track.</p>
     <p>Then someone asks a simple question:</p><blockquote>Can the business actually operate after the migration?</blockquote><p>Suddenly, the conversation changes.</p>
@@ -116,8 +123,8 @@ export default function MigrationWaveReadinessArticle(){return <main className="
     <p>The question is whether the plan, inventories, dependencies, testing results, risks, decisions, and evidence are connected around the migration wave.</p>
     <p>When that information remains spread across workstream trackers, spreadsheets, emails, meeting notes, testing tools, and presentation decks, the program spends enormous effort reconciling status—and still may not see the operating risk.</p>
     <p>A migration wave is ready when the technical components, business processes, dependencies, people, and evidence come together as one executable picture.</p><p>Until then, green may simply mean that each team completed its part.</p><p><strong>And in IT M&amp;A, completing the parts is not the same as making the whole work.</strong></p>
-  </ArticleBody>
-  <RelatedInsights current="migration-wave-readiness" productHref="/platform" />
-  <ArticleCta eyebrow={<>MOVE FROM STATUS TO READINESS</>} title={<>Connect every migration dependency, decision and test result to the wave it affects.</>}/>
-  <SiteFooter theme="dark"/>
+  </EditorialArticle>
+  <RelatedInsights layout="editorial" current="migration-wave-readiness" productHref="/platform" />
+  <EditorialArticleCta eyebrow={<>MOVE FROM STATUS TO READINESS</>} title={<>Connect every migration dependency, decision and test result to the wave it affects.</>}/>
+  <SiteFooter bordered/>
 </main>}

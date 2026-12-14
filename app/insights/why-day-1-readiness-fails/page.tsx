@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import { articleMetadata } from "../../lib/seo";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ArticleStructuredData from "../ArticleStructuredData";
-import ArticleHero from "../ArticleHero";
-import { ArticleBody, ArticleCta, ArticleTakeaway } from "../ArticleLayout";
+import EditorialArticle, { EditorialArticleCta } from "../EditorialArticle";
 import RelatedInsights from "../RelatedInsights";
 import localStyles from "./day-one.module.css";
 
@@ -11,27 +10,32 @@ const title = "Why Day 1 Readiness Fails Despite Detailed Project Plans";
 const seoTitle = "Why M&A Day 1 Readiness Fails | MergeVista";
 const description = "Why detailed plans do not guarantee M&A Day 1 readiness, and how integrated inventories, dependencies, decisions and evidence create operational confidence.";
 const path = "/insights/why-day-1-readiness-fails";
-const image = "/insights/editorial-line-day-one-readiness-transparent.png";
+
 const socialImage = "/insights/social-day-one-readiness.png";
 const imageAlt = "Detailed project plans separated from the Day 1 operating checkpoint";
 
-export const metadata: Metadata = {
-  title: seoTitle,
+const published = "2026-08-20";
+
+export const metadata = articleMetadata({
+  title,
+  seoTitle,
   description,
-  alternates: { canonical: `https://www.mergevista.com${path}` },
-  openGraph: { title, description, type: "article", url: `https://www.mergevista.com${path}`, publishedTime: "2026-08-20", images: [{ url: socialImage, width: 1200, height: 630, alt: imageAlt }] },
-  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
-};
+  path,
+  published,
+  image: { url: socialImage, width: 1200, height: 630, alt: imageAlt },
+});
 
 export default function DayOneReadinessArticle() {
   return <main className="min-h-screen bg-white text-zinc-950">
-    <ArticleStructuredData title={title} description={description} path={path} published="2026-08-20" image={socialImage} />
+    <ArticleStructuredData title={title} description={description} path={path} published={published} image={socialImage} />
     <SiteHeader />
-    <ArticleHero category={<>DAY 1 READINESS · 7 MIN READ</>} title={<>Why Day 1 readiness fails despite detailed project plans</>} description={<>Most Day 1 programs do not suffer from a lack of planning. The problem is that their plans—and the teams behind them—have not been designed to converge.</>} date={<>August 20, 2026</>} image={image} imageAlt={imageAlt}/>
-
-    <ArticleTakeaway><p>A detailed project plan tells leadership what each team intends to do. An integrated readiness model demonstrates that the business will actually work.</p></ArticleTakeaway>
-
-    <ArticleBody>
+    <EditorialArticle
+      slug="why-day-1-readiness-fails"
+      title={<>Why Day 1 readiness fails despite detailed project plans</>}
+      description={<>Most Day 1 programs do not suffer from a lack of planning. The problem is that their plans—and the teams behind them—have not been designed to converge.</>}
+      date={<>August 20, 2026</>}
+      takeaway={<p>A detailed project plan tells leadership what each team intends to do. An integrated readiness model demonstrates that the business will actually work.</p>}
+    >
       <p className="article-lead">Most Day 1 programs have detailed workstream plans, application inventories, infrastructure trackers, migration schedules, RAID logs, cutover plans, governance meetings and executive dashboards. Yet, as Day 1 approaches, leadership often discovers that the organization still cannot confidently answer one fundamental question: <strong>Are we truly ready to operate on Day 1?</strong></p>
       <p>The problem is rarely the absence of plans. The problem is that those plans—and the teams behind them—have not been designed to converge.</p>
 
@@ -86,10 +90,10 @@ export default function DayOneReadinessArticle() {
       <p>A detailed project plan tells leadership what each team intends to do.</p>
       <p>An integrated readiness model demonstrates that the business will actually work.</p>
       <p><strong>If applications, infrastructure, data, contracts, licenses, users and business processes come together on Day 1, it should be by design—not by luck.</strong></p>
-    </ArticleBody>
+    </EditorialArticle>
 
-    <RelatedInsights current="why-day-1-readiness-fails" productHref="/platform" />
-    <ArticleCta eyebrow={<>MOVE FROM STATUS TO READINESS</>} title={<>Connect every workstream to one executable Day 1 outcome.</>}/>
-    <SiteFooter theme="dark" />
+    <RelatedInsights layout="editorial" current="why-day-1-readiness-fails" productHref="/platform" />
+    <EditorialArticleCta eyebrow={<>MOVE FROM STATUS TO READINESS</>} title={<>Connect every workstream to one executable Day 1 outcome.</>}/>
+    <SiteFooter bordered />
   </main>;
 }

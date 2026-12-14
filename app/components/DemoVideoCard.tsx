@@ -2,22 +2,30 @@
 
 import Image from "next/image";
 import { Play, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { productDemo } from "../lib/productDemo";
 import VimeoDemoPlayer from "./VimeoDemoPlayer";
 
 type DemoVideoCardProps = {
   caption?: string;
   priority?: boolean;
+  inlinePlayback?: boolean;
 };
 
 export default function DemoVideoCard({
   caption = "2-minute product overview",
   priority = false,
+  inlinePlayback = false,
 }: DemoVideoCardProps) {
   const [open, setOpen] = useState(false);
+  const inlinePlayerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
+    if (inlinePlayback) {
+      inlinePlayerRef.current?.focus({ preventScroll: true });
+      return;
+    }
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
@@ -27,7 +35,39 @@ export default function DemoVideoCard({
       document.removeEventListener("keydown", closeOnEscape);
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, [inlinePlayback, open]);
+
+  if (inlinePlayback) {
+    if (open) {
+      return (
+        <div ref={inlinePlayerRef} tabIndex={-1} role="region" aria-label="Product demo player" className="aspect-video overflow-hidden rounded-xl border border-zinc-200 bg-zinc-950">
+          <VimeoDemoPlayer autoplay />
+        </div>
+      );
+    }
+
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="group relative block aspect-video w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1559a6]"
+      >
+        <Image
+          src={productDemo.preview.url}
+          alt=""
+          fill
+          priority={priority}
+          className="object-cover"
+          sizes="(max-width: 1023px) calc(100vw - 40px), 960px"
+        />
+        <span aria-hidden="true" className="absolute inset-0 bg-[#0b1930]/20 transition-colors group-hover:bg-[#0b1930]/30" />
+        <span className="absolute left-1/2 top-1/2 inline-flex min-h-12 -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 whitespace-nowrap rounded-full bg-white px-5 text-sm font-semibold text-[#1559a6] shadow-lg sm:min-h-14 sm:px-6 sm:text-base">
+          <Play aria-hidden="true" className="size-4 fill-current" />
+          Play the demo
+        </span>
+      </button>
+    );
+  }
 
   return (
     <>
@@ -50,7 +90,7 @@ export default function DemoVideoCard({
           </span>
           <span className="relative block aspect-video overflow-hidden bg-zinc-100">
             <Image
-              src="/product/redesign-deal-execution-dashboard-landing.png"
+              src={productDemo.preview.url}
               alt="MergeVista deal execution dashboard video preview"
               fill
               priority={priority}

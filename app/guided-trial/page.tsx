@@ -1,114 +1,81 @@
 import Link from "next/link";
-import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import GuidedTrialForm from "./GuidedTrialForm";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
-import { Badge } from "../components/poc/badge";
-import { Button } from "../components/poc/button";
-import { Card } from "../components/poc/card";
+import { marketingType as typeScale } from "../lib/marketingTypography";
 import { pageMetadata } from "../lib/seo";
 export const metadata = pageMetadata(
-  "Request a Guided Trial | MergeVista",
-  "Apply to evaluate MergeVista in a secure workspace configured around a representative M&A integration, separation or TSA execution scenario.",
+  "Guided Trial for M&A Execution Software | MergeVista",
+  "Apply for a guided MergeVista trial. Explore an integration, separation, or TSA exit in a dedicated workspace with a simulated deal and no live data required.",
   "/guided-trial",
 );
 const steps = [
   [
-    "Qualification",
-    "Tell us about your organization, role, use case and expected transaction activity.",
+    "Apply",
+    "Tell us what you’d like to evaluate and when.",
   ],
   [
-    "Discovery",
-    "Join a focused 20–30-minute conversation and demonstration with our team.",
+    "Meet with our team",
+    "Discuss your priorities in a 20–30-minute conversation and demo.",
   ],
   [
-    "Provisioning",
-    "Qualified organizations receive a dedicated workspace containing a realistic, synthetic deal.",
+    "Get a trial workspace",
+    "If it’s a fit, we’ll set up a dedicated workspace with a realistic, simulated deal.",
   ],
   [
-    "Guided evaluation",
-    "Complete representative tasks with onboarding support over a defined 14–30-day period.",
+    "Work through the scenario",
+    "Try representative tasks with onboarding support over 14–30 days.",
   ],
 ];
 export default function Page() {
   return (
     <main className="min-h-screen bg-white text-zinc-950">
       <SiteHeader />
-      <aside aria-label="Early customer pilot" className="border-b border-blue-100 bg-blue-50 px-5 py-3 text-center text-sm text-zinc-800">
-        Have an active or upcoming transaction?{" "}
-        <Link href="/news/early-customer-pilot-program" className="inline-block font-semibold text-[#1559a6] underline underline-offset-4">
-          Explore the early customer pilot →
-        </Link>
-      </aside>
-      <section className="relative border-b border-zinc-200 bg-[#fcfcfc]">
-        <div className="mx-auto grid max-w-[1560px] gap-14 px-5 py-20 lg:grid-cols-[.85fr_1.15fr] lg:items-start lg:px-8 lg:py-28">
-          <div>
-            <Badge className="gap-2 bg-white">
-              <Sparkles className="size-3.5 text-[#1559a6]" />A secure,
-              structured evaluation
-            </Badge>
-            <h1 className="mt-7 text-[2.75rem] font-medium leading-[1.01] tracking-[-.05em] sm:text-[clamp(3rem,5.2vw,5.25rem)]">
-              Request a{" "}
-              <span className="font-normal text-[#1559a6]">guided trial</span>{" "}
-              of MergeVista.
-            </h1>
-            <p className="mt-7 text-lg leading-8 text-zinc-600">
-              Explore MergeVista in a secure workspace configured around a
-              representative IT M&amp;A scenario.
+      <div className="bg-[#f5f8fc]">
+        <div className="mx-auto max-w-[1232px] px-5 py-9 sm:py-12 lg:px-8 lg:py-16">
+          <header className="mb-7 border-b border-zinc-200 pb-6 lg:mb-9 lg:pb-8">
+            <p className={`text-[#1559a6] ${typeScale.eyebrow}`}>Evaluate MergeVista</p>
+            <h1 className={`mt-3 ${typeScale.heroTitle}`}>Request a guided trial.</h1>
+            <p className={`mt-3 max-w-[65ch] text-zinc-600 ${typeScale.lead}`}>
+              Try MergeVista with a realistic M&amp;A scenario and guidance from our team. You don’t need to share live deal data.
             </p>
-            <Card className="mt-8 p-6">
-              <h2 className="font-medium">Why guided?</h2>
-              <p className="mt-3 text-sm leading-6 text-zinc-600">
-                MergeVista supports organization-level workflows, multiple roles
-                and sensitive transaction data. A guided environment ensures
-                your evaluation begins with the right structure, context and
-                safeguards.
-              </p>
-            </Card>
-          </div>
-          <Card className="p-6 shadow-[0_18px_48px_rgba(24,24,27,.08)] sm:p-9">
-            <GuidedTrialForm />
-          </Card>
-        </div>
-      </section>
-      <section className="mx-auto max-w-[1560px] px-5 py-20 lg:px-8 lg:py-28">
-        <Badge>WHAT TO EXPECT</Badge>
-        <h2 className="mt-5 max-w-4xl text-4xl font-medium tracking-[-.04em] sm:text-5xl">
-          A focused path from interest to informed evaluation.
-        </h2>
-        <div className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {steps.map(([t, d], i) => (
-            <Card key={t} className="p-8">
-              <small className="text-[#1559a6]">0{i + 1}</small>
-              <Check className="mt-8 size-5 text-[#1559a6]" />
-              <h3 className="mt-5 text-xl font-medium">{t}</h3>
-              <p className="mt-4 text-sm leading-6 text-zinc-600">{d}</p>
-            </Card>
-          ))}
-        </div>
-      </section>
-      <section className="px-5 py-16 lg:px-8">
-        <div className="mx-auto grid max-w-[1500px] gap-8 rounded-2xl bg-zinc-950 p-8 text-white sm:p-12 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div>
-            <Badge className="mb-5 border-zinc-700 bg-zinc-900 text-zinc-300">
-              STILL EXPLORING?
-            </Badge>
-            <h2 className="text-3xl font-medium">
-              Start with a focused product demonstration.
-            </h2>
-            <p className="mt-4 text-zinc-400">
-              We will tailor the conversation around your transaction model,
-              priorities and questions.
+            <p className={`mt-3 text-zinc-600 ${typeScale.detail}`}>
+              Have an active or upcoming transaction?{" "}
+              <Link href="/news/early-customer-pilot-program" className={`text-[#1559a6] underline underline-offset-4 ${typeScale.link}`}>
+                Explore the early customer pilot
+              </Link>
             </p>
+          </header>
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:gap-11">
+            <section id="trial-application" aria-labelledby="trial-application-heading" className="min-w-0 scroll-mt-24 rounded-xl border border-zinc-200 bg-white p-4 sm:p-7 lg:p-8">
+              <GuidedTrialForm />
+            </section>
+            <aside aria-labelledby="trial-steps-heading" className="min-w-0 border-t border-zinc-200 pt-6 lg:border-t-0 lg:pt-1">
+              <h2 id="trial-steps-heading" className={`leading-snug tracking-tight ${typeScale.featureTitle}`}>What happens next</h2>
+              <ol className="mt-4 space-y-0">
+                {steps.map(([title, detail], i) => (
+                  <li key={title} className="relative grid grid-cols-[2rem_minmax(0,1fr)] gap-3 pb-4 last:pb-0 before:absolute before:top-8 before:bottom-0 before:left-[15px] before:w-px before:bg-blue-200 last:before:hidden">
+                    <span aria-hidden="true" className={`grid size-8 place-items-center rounded-full border border-blue-200 bg-white text-[#1559a6] ${typeScale.caption}`}>
+                      0{i + 1}
+                    </span>
+                    <div className="pt-0.5">
+                      <h3 className={typeScale.detailTitle}>{title}</h3>
+                      <p className={`mt-1 text-zinc-600 ${typeScale.detail}`}>{detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-6 border-t border-zinc-200 pt-4">
+                <h3 className={typeScale.detailTitle}>Prefer a walkthrough first?</h3>
+                <Link href="/book-a-demo" className={`mt-1 inline-flex min-h-9 items-center gap-2 text-[#1559a6] underline-offset-4 hover:underline ${typeScale.link}`}>
+                  Request a demo <ArrowRight aria-hidden="true" className="size-4" />
+                </Link>
+              </div>
+            </aside>
           </div>
-          <Button asChild variant="inverse">
-            <Link href="/book-a-demo">
-              Request a demo
-              <ArrowRight />
-            </Link>
-          </Button>
         </div>
-      </section>
+      </div>
       <SiteFooter bordered />
     </main>
   );
