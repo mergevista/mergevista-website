@@ -13,6 +13,7 @@ const expectedPages = [
   "use-cases.html",
   "ai-capabilities.html",
   "insights.html",
+  "insights/acquisition-migration-playbook.html",
   "product-demo.html",
   "insights/application-not-separation-boundary-interface-is.html",
   "insights/exception-list-real-separation-plan.html",
@@ -111,6 +112,8 @@ test("exports the services page with complete SEO signals", async () => {
 });
 
 const siteOrigin = "https://www.mergevista.com";
+const playbookPath = "/insights/acquisition-migration-playbook";
+const playbookPdfPath = "/insights/mergevista-acquisition-migration-playbook.pdf";
 const extractTags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "gi"))]
   .map(([tag]) => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)]
     .map(([, key, value]) => [key.toLowerCase(), value])));
@@ -162,7 +165,16 @@ test("every sitemap page has unique search metadata and a valid social preview",
     await access(new URL(socialUrl.pathname.slice(1), outputRoot));
     assert.equal(html.match(/<h1\b/gi)?.length, 1, file);
 
-    const isInsight = pathname.startsWith("/insights/");
+    const isPlaybook = pathname === playbookPath;
+    const isInsight = pathname.startsWith("/insights/") && !isPlaybook;
+    if (isPlaybook) {
+      const breadcrumb = linkedData(html).find((node) => node["@type"] === "BreadcrumbList");
+      assert.deepEqual(breadcrumb?.itemListElement?.map(({ item }) => item), [
+        siteOrigin,
+        `${siteOrigin}/insights`,
+        url,
+      ], file);
+    }
     if (isInsight || pathname.startsWith("/news/")) {
       const nodes = linkedData(html);
       const article = nodes.find((node) => node["@type"] === (isInsight ? "Article" : "NewsArticle"));
@@ -203,6 +215,43 @@ test("buyers can contact the team without requesting a demo", async () => {
     .filter((field) => Object.hasOwn(field, "required"))
     .map((field) => field.name);
   assert.deepEqual(required, ["name", "email", "message"]);
+});
+
+test("Insights features the playbook above topic filters and offers a direct PDF download", async () => {
+  const [insights, playbook, sitemap, pdf] = await Promise.all([
+    readFile(new URL("insights.html", outputRoot), "utf8"),
+    readFile(new URL(`${playbookPath.slice(1)}.html`, outputRoot), "utf8"),
+    readFile(new URL("sitemap.xml", outputRoot), "utf8"),
+    readFile(new URL(playbookPdfPath.slice(1), outputRoot)),
+  ]);
+  const feature = insights.indexOf('id="featured-playbook"');
+  const filters = insights.indexOf('aria-label="Filter insights by topic"');
+  assert.ok(feature >= 0 && feature < filters);
+  assert.match(insights.slice(feature, filters), /href="\/insights\/acquisition-migration-playbook"[^>]*>Explore the playbook/);
+  assert.match(insights, /id="featured-stories"/);
+  assert.match(playbook, /<a\b[^>]*href="\/insights\/mergevista-acquisition-migration-playbook\.pdf"[^>]*\bdownload(?:=""|(?=[ >]))/);
+  assert.match(playbook, /No email required/);
+  assert.doesNotMatch(playbook, /<form\b/);
+  assert.ok(sitemap.includes(`<loc>${siteOrigin}${playbookPath}</loc>`));
+  assert.ok(pdf.subarray(0, 5).equals(Buffer.from("%PDF-")));
+  assert.ok(pdf.includes(Buffer.from("/AcroForm")));
+});
+
+test("Azure excludes only the playbook PDF from search while leaving the landing page indexable", async () => {
+  const [configJson, playbook] = await Promise.all([
+    readFile(new URL("staticwebapp.config.json", outputRoot), "utf8"),
+    readFile(new URL(`${playbookPath.slice(1)}.html`, outputRoot), "utf8"),
+  ]);
+  const config = JSON.parse(configJson);
+  const robotsHeader = (headers = {}) => Object.entries(headers)
+    .find(([name]) => name.toLowerCase() === "x-robots-tag")?.[1];
+
+  assert.equal(robotsHeader(config.globalHeaders), undefined);
+  const robotsRoutes = config.routes.filter((rule) => robotsHeader(rule.headers));
+  assert.deepEqual(robotsRoutes, [
+    { route: playbookPdfPath, headers: { "X-Robots-Tag": "noindex" } },
+  ]);
+  assert.deepEqual(metaValues(extractTags(playbook, "meta"), "robots"), ["index, follow"]);
 });
 
 test("the demo identifies the actual player and uses a local poster", async () => {

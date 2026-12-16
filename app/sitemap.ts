@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { brand, canonicalUrl } from "./lib/brand";
+import { acquisitionPlaybook } from "./insights/playbook";
 import { pilotAnnouncement } from "./news/pilot-announcement";
 
 export const dynamic = "force-static";
@@ -76,9 +77,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl("/insights"),
-      lastModified: new Date("2026-11-21"),
+      lastModified: new Date("2026-12-16"),
       changeFrequency: "weekly",
       priority: 0.8,
+    },
+    {
+      url: canonicalUrl(acquisitionPlaybook.path),
+      lastModified: new Date("2026-12-16"),
+      changeFrequency: "yearly",
+      priority: 0.7,
     },
     {
       url: canonicalUrl("/insights/who-fixes-the-laptop-after-tsa-exit"),

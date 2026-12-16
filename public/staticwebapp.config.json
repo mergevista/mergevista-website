@@ -1,0 +1,10 @@
+{
+  "routes": [
+    {
+      "route": "/insights/mergevista-acquisition-migration-playbook.pdf",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      }
+    }
+  ]
+}
