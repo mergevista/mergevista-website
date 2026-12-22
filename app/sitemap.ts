@@ -77,7 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl("/insights"),
-      lastModified: new Date("2026-12-16"),
+      lastModified: new Date("2026-12-22"),
       changeFrequency: "weekly",
       priority: 0.8,
     },
@@ -85,6 +85,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: canonicalUrl(acquisitionPlaybook.path),
       lastModified: new Date("2026-12-16"),
       changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: canonicalUrl("/insights/why-trust-erodes-after-an-ma-deal-closes"),
+      lastModified: new Date("2026-12-22"),
+      changeFrequency: "monthly",
       priority: 0.7,
     },
     {

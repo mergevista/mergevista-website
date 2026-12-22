@@ -14,6 +14,7 @@ const expectedPages = [
   "ai-capabilities.html",
   "insights.html",
   "insights/acquisition-migration-playbook.html",
+  "insights/why-trust-erodes-after-an-ma-deal-closes.html",
   "product-demo.html",
   "insights/application-not-separation-boundary-interface-is.html",
   "insights/exception-list-real-separation-plan.html",
@@ -215,6 +216,29 @@ test("buyers can contact the team without requesting a demo", async () => {
     .filter((field) => Object.hasOwn(field, "required"))
     .map((field) => field.name);
   assert.deepEqual(required, ["name", "email", "message"]);
+});
+
+test("the buyer-seller trust insight leads the featured stories and preserves its article structure", async () => {
+  const articlePath = "/insights/why-trust-erodes-after-an-ma-deal-closes";
+  const [insights, article, sitemap] = await Promise.all([
+    readFile(new URL("insights.html", outputRoot), "utf8"),
+    readFile(new URL(`${articlePath.slice(1)}.html`, outputRoot), "utf8"),
+    readFile(new URL("sitemap.xml", outputRoot), "utf8"),
+  ]);
+  const featured = insights.match(/<section aria-labelledby="featured-stories"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(featured);
+  const featuredLinks = extractTags(featured, "a").map(({ href }) => href);
+  assert.equal(featuredLinks.length, 3);
+  assert.equal(featuredLinks[0], articlePath);
+  assert.match(insights, /href="\/insights\/separation-plan-assumes-sme-capacity-does-not-exist"/);
+  const body = article.match(/<div\b[^>]*\bdata-article-body(?:="[^"]*"|(?=[ >]))[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(body);
+  const sectionIds = [...body.matchAll(/<h2\b[^>]*id="([^"]+)"/g)].map(([, id]) => id);
+  assert.deepEqual(sectionIds, ["buyer-and-seller-priorities", "finalizing-the-tsa", "data-request-disagreements", "resource-availability", "scope-changes", "governance-before-day-one", "common-view", "preserving-trust"]);
+  for (const id of sectionIds) assert.ok(article.includes(`href="#${id}"`));
+  assert.deepEqual([...body.matchAll(/<ul\b[^>]*>([\s\S]*?)<\/ul>/g)].map(([, list]) => [...list.matchAll(/<li\b/g)].length), [5, 5, 7]);
+  assert.deepEqual(metaValues(extractTags(article, "meta"), "og:image"), [`${siteOrigin}/insights/social-buyer-seller-trust.png`]);
+  assert.ok(sitemap.includes(`<loc>${siteOrigin}${articlePath}</loc>`));
 });
 
 test("Insights features the playbook above topic filters and offers a direct PDF download", async () => {

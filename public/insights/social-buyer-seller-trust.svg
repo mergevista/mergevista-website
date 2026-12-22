@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 360 189">
+  <rect width="360" height="189" fill="#eaf2fc"/>
+  <path d="M180 0h180v189H180z" fill="#f5f7fa"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="600" text-anchor="middle">
+    <rect x="121" y="20" width="118" height="26" rx="5" fill="#071b42"/>
+    <text x="180" y="36.5" fill="#fff" font-size="11">Same deliverable</text>
+  </g>
+  <path d="M180 46v13H87v18m93-18h93v18" fill="none" stroke="#6d9ccc" stroke-width="1.7" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <g>
+    <rect x="30" y="77" width="114" height="86" rx="8" fill="#fff" stroke="#b9cfe7"/>
+    <rect x="216" y="77" width="114" height="86" rx="8" fill="#fff" stroke="#b9cfe7"/>
+    <path d="M30 105h114m72 0h114" stroke="#e1eaf5"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#071b42" font-size="11">
+    <text x="42" y="95">Seller</text>
+    <text x="228" y="95">Buyer</text>
+  </g>
+  <g>
+    <circle cx="54" cy="124" r="7" fill="#eaf2fc"/>
+    <path d="M50 124l3 3 5-6" stroke="#1559a6" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="240" cy="124" r="7" fill="#f5f7fa" stroke="#879cb7" stroke-dasharray="2 2"/>
+    <path d="M240 120v4l2 1.5" stroke="#647b99" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <path d="M43 147h48m-48 6h26m160-6h48m-48 6h26" stroke="#d9e4f0" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="11">
+    <text x="67" y="128" fill="#1559a6">Delivered</text>
+    <text x="253" y="128" fill="#536a86">Pending</text>
+  </g>
+  <path d="M144 120h20m32 0h20" stroke="#879cb7" stroke-width="1.6" stroke-dasharray="3 4"/>
+  <circle cx="180" cy="120" r="11" fill="#fff" stroke="#b9cfe7"/>
+  <path d="M180 114v7m0 4v.5" stroke="#536a86" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

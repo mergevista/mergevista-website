@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 export type EditorialCoverKind =
+  | "buyer-seller-trust"
   | "interface-flow"
   | "exception-path"
   | "stranded-cost"
@@ -40,6 +41,8 @@ function DocumentMark({ x, y, stroke = blue }: { x: number; y: number; stroke?: 
 
 export default function InsightCoverArt({ kind }: { kind: EditorialCoverKind }) {
   switch (kind) {
+    case "buyer-seller-trust":
+      return <image href="/insights/social-buyer-seller-trust.svg" width="360" height="190" />;
     case "interface-flow":
       return <>
         <rect width="360" height="190" fill={paper} />

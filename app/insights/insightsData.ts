@@ -26,6 +26,18 @@ export type Insight = {
 
 export const insights: readonly Insight[] = [
   {
+    href: "/insights/why-trust-erodes-after-an-ma-deal-closes",
+    category: "BUYER-SELLER GOVERNANCE",
+    title: "Why Trust Erodes After an M&A Deal Closes",
+    summary: "How different priorities, unclear TSA scope, and disconnected records strain buyer-seller relationships—and what teams can agree before Day 1.",
+    date: "Dec 22, 2026",
+    isoDate: "2026-12-22",
+    readTime: "7 min read",
+    topics: ["strategy", "separation", "tsa", "day-one"],
+    cover: "buyer-seller-trust",
+    featured: true,
+  },
+  {
     href: "/insights/who-fixes-the-laptop-after-tsa-exit",
     category: "TSA EXIT READINESS",
     title: "Who Fixes the Laptop After TSA Exit?",
@@ -59,7 +71,6 @@ export const insights: readonly Insight[] = [
     readTime: "12 min read",
     topics: ["separation", "strategy"],
     cover: "capacity",
-    featured: true,
   },
   {
     href: "/insights/application-not-separation-boundary-interface-is",

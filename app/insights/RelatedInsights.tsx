@@ -5,6 +5,11 @@ import styles from "./related-insights.module.css";
 
 const articles = [
   {
+    slug: "why-trust-erodes-after-an-ma-deal-closes",
+    category: "Buyer-seller governance",
+    title: "Why Trust Erodes After an M&A Deal Closes",
+  },
+  {
     slug: "who-fixes-the-laptop-after-tsa-exit",
     category: "TSA exit readiness",
     title: "Who Fixes the Laptop After TSA Exit?",
@@ -94,6 +99,11 @@ const articles = [
 ];
 
 const recommendations: Record<string, string[]> = {
+  "why-trust-erodes-after-an-ma-deal-closes": [
+    "separation-plan-assumes-sme-capacity-does-not-exist",
+    "data-separation-not-database-extract",
+    "evidence-based-tsa-exit",
+  ],
   "who-fixes-the-laptop-after-tsa-exit": [
     "evidence-based-tsa-exit",
     "exception-list-real-separation-plan",
@@ -105,9 +115,9 @@ const recommendations: Record<string, string[]> = {
     "exception-list-real-separation-plan",
   ],
   "separation-plan-assumes-sme-capacity-does-not-exist": [
+    "why-trust-erodes-after-an-ma-deal-closes",
     "business-does-not-pause-for-cutover",
     "why-day-1-readiness-fails",
-    "hidden-cost-disconnected-it-inventories",
   ],
   "application-not-separation-boundary-interface-is": [
     "migration-wave-readiness",
