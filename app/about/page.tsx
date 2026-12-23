@@ -37,7 +37,7 @@ const leadershipStructuredData = {
     {
       "@type": "Person",
       name: "Rajeev Shankar",
-      jobTitle: "Founder & CEO",
+      jobTitle: "Co-Founder & CEO",
       image: canonicalUrl("/team/rajeev-shankar-clean.png"),
       sameAs: ["https://www.linkedin.com/in/rajeevps/"],
       worksFor: { "@id": `${brand.websiteUrl}/#organization` },
@@ -59,7 +59,7 @@ const founders = [
   {
     id: "rajeev-shankar",
     name: "Rajeev Shankar",
-    role: "Founder & CEO",
+    role: "Co-Founder & CEO",
     photo: "/team/rajeev-shankar-clean.png",
     framing: "origin-[48%_28%] translate-x-[4%] scale-[1.48] object-[50%_36%]",
     profile: "https://www.linkedin.com/in/rajeevps/",
